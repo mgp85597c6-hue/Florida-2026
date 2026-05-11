@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Florida 2026">
+<meta name="theme-color" content="#0EA5E9">
+<title>Florida 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  /* Florida palette */
+  --sky:#0EA5E9;--sky2:#38BDF8;--sky-dark:#0369A1;
+  --ocean:#0284C7;--ocean-deep:#075985;
+  --sand:#FEF3C7;--sand2:#FDE68A;--sand-dark:#D97706;
+  --sun:#F59E0B;--sun2:#FBBF24;--sun-dark:#B45309;
+  --coral:#FB7185;--coral-dark:#E11D48;
+  --palm:#16A34A;--palm-dark:#15803D;
+  --white:#FFFFFF;--offwhite:#F0F9FF;
+  --text:#0C4A6E;--text-mid:#075985;--text-light:#0369A1;
+  /* cluster colours — kept vibrant but on light backgrounds */
+  --disney-bg:#DCFCE7;--disney-ac:#16A34A;--disney-dark:#15803D;
+  --sea-bg:#DBEAFE;--sea-ac:#2563EB;--sea-dark:#1D4ED8;
+  --uni-bg:#EDE9FE;--uni-ac:#7C3AED;--uni-dark:#6D28D9;
+  --water-bg:#FEF9C3;--water-ac:#CA8A04;--water-dark:#A16207;
+  --travel-bg:#FFE4E6;--travel-ac:#E11D48;--travel-dark:#BE123C;
+  --fixed-bg:#FEF3C7;--fixed-ac:#D97706;--fixed-dark:#B45309;
+  --other-bg:#F0FDF4;--other-ac:#15803D;--other-dark:#166534;
+  --prov-bg:#EEF2FF;--prov-ac:#4338CA;
+}
+html,body{height:100%;font-family:'Nunito',sans-serif;font-size:14px;background:#E0F2FE;}
+
+/* ── APP WRAPPER ── */
+.app{
+  background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 30%,#FEF9C3 70%,#FDE68A 100%);
+  min-height:100vh;padding-bottom:80px;
+}
+
+/* ── HEADER ── */
+.hdr{
+  background:linear-gradient(135deg,#0369A1 0%,#0EA5E9 50%,#38BDF8 100%);
+  border-bottom:4px solid var(--sun);
+  padding:22px 15px 18px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hdr::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 80%,rgba(255,255,255,.15) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 20%,rgba(251,191,36,.2) 0%,transparent 50%);
+  pointer-events:none;
+}
+/* decorative waves at bottom of header */
+.hdr::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:20px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 20'%3E%3Cpath d='M0,10 C200,20 400,0 600,10 C800,20 1000,0 1200,10 L1200,20 L0,20 Z' fill='%23E0F2FE'/%3E%3C/svg%3E") repeat-x;
+  background-size:600px 20px;
+}
+.hdr-palm{font-size:32px;display:block;margin-bottom:4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.2));}
+.hdr h1{
+  font-family:'Playfair Display',serif;font-size:26px;font-weight:700;
+  color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.2);letter-spacing:.5px;
+}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,.85);margin-top:4px;font-weight:600;}
+.stats{display:flex;justify-content:center;gap:9px;margin-top:14px;flex-wrap:wrap;}
+.stat{
+  background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);
+  border-radius:12px;padding:6px 13px;text-align:center;backdrop-filter:blur(8px);
+}
+.stat-v{font-size:18px;font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.2);}
+.stat-l{font-size:8px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:1.2px;margin-top:1px;}
+
+/* ── COUNTDOWN ── */
+.countdown{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.cd-block{
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);
+  border-radius:12px;padding:8px 14px;text-align:center;min-width:62px;
+}
+.cd-val{font-size:22px;font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.2);}
+.cd-lbl{font-size:8px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:1.4px;margin-top:2px;font-weight:800;}
+.cd-msg{font-size:11px;color:#fff;font-weight:800;text-align:center;padding:8px 0 2px;text-shadow:0 1px 3px rgba(0,0,0,.2);}
+
+/* ── LEGEND ── */
+.lgd{
+  display:flex;gap:5px;padding:10px 13px;flex-wrap:wrap;justify-content:center;
+  background:rgba(255,255,255,.5);border-bottom:2px solid rgba(14,165,233,.2);
+  backdrop-filter:blur(8px);
+}
+.lb{padding:4px 9px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.3px;}
+
+/* ── WATER PARK NOTICE ── */
+.wp-notice{
+  margin:12px 12px 0;max-width:860px;margin-left:auto;margin-right:auto;
+  background:linear-gradient(135deg,#EEF2FF,#E0E7FF);
+  border:2px solid #6366F1;border-radius:12px;padding:10px 13px;
+  display:flex;gap:10px;align-items:flex-start;
+  box-shadow:0 2px 8px rgba(99,102,241,.15);
+}
+.wp-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.wp-text{font-size:11px;color:#3730A3;line-height:1.55;}
+.wp-text strong{display:block;font-size:12px;margin-bottom:2px;color:#4338CA;}
+
+/* ── BUDGET PANEL ── */
+.budget-panel{max-width:860px;margin:12px 12px 0;margin-left:auto;margin-right:auto;}
+.budget-summary{
+  background:linear-gradient(135deg,#0369A1,#0EA5E9);
+  border:none;border-radius:16px;padding:16px 16px 12px;cursor:pointer;
+  box-shadow:0 4px 20px rgba(3,105,161,.3);
+}
+.budget-summary-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.budget-total-label{font-size:10px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:1.2px;font-weight:800;}
+.budget-total-val{font-size:28px;font-weight:900;color:#fff;line-height:1;}
+.budget-total-note{font-size:9px;color:rgba(255,255,255,.75);margin-top:1px;font-weight:600;}
+.budget-toggle-icon{font-size:20px;color:rgba(255,255,255,.7);transition:transform .25s;}
+.budget-toggle-icon.open{transform:rotate(180deg);}
+.budget-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.budget-cat{background:rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;text-align:center;}
+.budget-cat-icon{font-size:16px;margin-bottom:2px;}
+.budget-cat-val{font-size:15px;font-weight:900;color:#fff;line-height:1;}
+.budget-cat-lbl{font-size:8px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;font-weight:700;}
+.budget-cat-bar{height:3px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:5px;overflow:hidden;}
+.budget-cat-fill{height:100%;border-radius:2px;}
+.budget-breakdown{margin-top:10px;display:none;background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.budget-breakdown.open{display:block;}
+.budget-section-title{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;color:#64748B;padding:8px 0 5px;border-bottom:1px solid #F1F5F9;margin-bottom:4px;}
+.budget-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #F8FAFC;}
+.budget-row:last-child{border-bottom:none;}
+.budget-row-icon{font-size:14px;width:24px;text-align:center;flex-shrink:0;}
+.budget-row-label{font-size:11px;color:#334155;font-weight:600;flex:1;}
+.budget-row-note{font-size:9px;color:#94A3B8;font-weight:600;}
+.budget-row-val{font-size:12px;font-weight:900;color:#0369A1;white-space:nowrap;}
+.budget-row-val.free{color:#16A34A;}
+.budget-row-val.inc{color:#7C3AED;}
+.budget-savings{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:10px 12px;margin-top:10px;}
+.budget-savings-title{font-size:10px;font-weight:900;color:#15803D;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.budget-saving-row{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:10px;color:#166534;font-weight:600;}
+.budget-disclaimer{font-size:9px;color:#94A3B8;margin-top:8px;line-height:1.5;font-weight:600;font-style:italic;}
+
+/* ── DAYS ── */
+.days{padding:11px 11px 6px;max-width:860px;margin:0 auto;}
+.card{margin-bottom:9px;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.1);transition:opacity .3s;}
+.card.upd{opacity:.4;pointer-events:none;}
+
+/* ── CARD HEADER ── */
+.card-hdr{display:grid;grid-template-columns:64px 1fr auto;align-items:center;padding:11px 12px;gap:10px;cursor:pointer;min-height:72px;}
+.dbadge{border-radius:9px;padding:6px 4px;text-align:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.dbadge-dow{font-size:7px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.85);}
+.dbadge-d{font-size:20px;font-weight:900;line-height:1;color:#fff;}
+.dbadge-mon{font-size:7px;font-weight:700;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.5px;}
+.act-top{display:flex;align-items:center;gap:5px;margin-bottom:3px;flex-wrap:wrap;}
+.act-em{font-size:14px;}
+.act-daynum{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.65;}
+.tag{border-radius:20px;padding:2px 7px;font-size:8px;font-weight:800;letter-spacing:.3px;}
+.tag-lock{background:rgba(0,0,0,.08);color:rgba(0,0,0,.5);}
+.tag-prov{background:var(--prov-bg);color:var(--prov-ac);}
+.act-title{font-size:13px;font-weight:800;color:#0C4A6E;line-height:1.3;}
+.card-sel{
+  width:100%;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;
+  color:#0C4A6E;outline:none;margin-top:3px;cursor:pointer;
+  font-family:'Nunito',sans-serif;border:2px solid rgba(14,165,233,.3);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230369A1' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;
+  -webkit-appearance:none;padding-right:28px;
+}
+.park-tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:10px;font-weight:700;border-radius:20px;padding:2px 8px;}
+.chev{font-size:20px;transition:transform .25s;flex-shrink:0;}
+.chev.open{transform:rotate(180deg);}
+
+/* ── CARD BODY ── */
+.card-body{border-top:1px solid rgba(0,0,0,.06);}
+.tabs{display:flex;background:rgba(255,255,255,.5);}
+.tab{flex:1;padding:10px 4px;text-align:center;font-size:10px;font-weight:800;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;color:rgba(0,0,0,.35);letter-spacing:.3px;-webkit-tap-highlight-color:transparent;}
+.tab.on{border-bottom-color:currentColor;background:rgba(255,255,255,.8);}
+
+/* ── SLOTS ── */
+.slots-wrap{padding:11px 13px 7px;}
+.srow{display:grid;grid-template-columns:108px 1fr;gap:6px;margin-bottom:6px;align-items:start;}
+.slbl{display:flex;align-items:center;gap:4px;border-radius:6px;padding:4px 7px;flex-shrink:0;}
+.sico{font-size:13px;line-height:1;}
+.stxt{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;}
+.sval{font-size:11px;color:#1e3a5f;padding:3px 0;display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;line-height:1.45;font-weight:600;}
+.book-tag{background:#DC2626;color:#fff;font-size:7px;padding:2px 5px;border-radius:4px;font-weight:800;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.tip-panel{margin:3px 13px 12px;border-radius:0 10px 10px 0;padding:9px 11px;}
+.tip-panel p{font-size:11px;color:#0C4A6E;line-height:1.55;margin-bottom:3px;font-weight:600;}
+
+/* ── ATTRACTIONS ── */
+.attr-wrap{padding:13px 13px 14px;}
+.attr-tip{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:10px 12px;margin-bottom:13px;font-size:11px;font-weight:700;line-height:1.55;}
+.attr-section{margin-bottom:14px;}
+.attr-sec-title{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.attr-sec-title::after{content:'';flex:1;height:1px;background:currentColor;opacity:.2;}
+.attr-grid{display:flex;flex-direction:column;gap:6px;}
+.attr-card{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid rgba(0,0,0,.06);display:flex;gap:10px;align-items:flex-start;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.attr-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.attr-name{font-size:12px;font-weight:800;color:#0C4A6E;line-height:1.2;margin-bottom:3px;}
+.attr-desc{font-size:10px;color:#475569;line-height:1.5;font-weight:600;}
+.attr-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+.atag{border-radius:20px;padding:2px 7px;font-size:8px;font-weight:800;}
+.atag-thrill{background:#FFE4E6;color:#BE123C;}
+.atag-family{background:#DCFCE7;color:#15803D;}
+.atag-show{background:#EEF2FF;color:#4338CA;}
+.atag-animal{background:#FEF3C7;color:#B45309;}
+.atag-food{background:#F3E8FF;color:#7E22CE;}
+.atag-water{background:#DBEAFE;color:#1D4ED8;}
+.atag-book{background:#FEF9C3;color:#A16207;border:1px solid #FDE047;}
+
+/* ── ROUTE ── */
+.route-wrap{padding:13px 13px 15px;}
+.route-top{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px;}
+.route-icon-box{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.route-dest{font-size:13px;font-weight:800;color:#0C4A6E;line-height:1.3;margin-bottom:5px;}
+.rpills{display:flex;flex-wrap:wrap;gap:5px;}
+.rpill{border-radius:20px;padding:4px 9px;font-size:9px;font-weight:800;}
+.rpill-green{background:#DCFCE7;color:#15803D;}
+.rpill-amber{background:#FEF3C7;color:#B45309;}
+.rpill-blue{background:#DBEAFE;color:#1D4ED8;}
+.rpill-purple{background:#EDE9FE;color:#6D28D9;}
+.rmap{background:linear-gradient(135deg,#E0F2FE,#BAE6FD);border-radius:11px;padding:13px;margin-bottom:12px;border:1px solid rgba(14,165,233,.2);}
+.rmap svg{width:100%;height:auto;display:block;}
+.turns{margin-bottom:11px;}
+.turn{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+.turn:last-child{border-bottom:none;}
+.tnum{background:#0369A1;color:#fff;border-radius:50%;width:22px;height:22px;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.ttxt{font-size:11px;color:#0C4A6E;line-height:1.45;font-weight:600;}
+.toll-pill{background:#FEF3C7;color:#B45309;font-size:8px;padding:1px 5px;border-radius:4px;font-weight:800;margin-left:4px;white-space:nowrap;}
+.info-box{border-radius:9px;padding:9px 11px;margin-bottom:9px;border-left:4px solid;}
+.info-box.amber{background:#FEF9C3;border-color:#EAB308;}
+.info-box.blue{background:#DBEAFE;border-color:#3B82F6;}
+.info-box p{font-size:10px;color:#0C4A6E;line-height:1.5;font-weight:600;}
+.prov-box{background:#EEF2FF;border:2px solid #6366F1;border-radius:9px;padding:9px 11px;margin-bottom:9px;}
+.prov-box p{font-size:10px;color:#3730A3;line-height:1.5;font-weight:600;}
+.gm-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(135deg,#0369A1,#0EA5E9);
+  color:#fff;text-decoration:none;border-radius:11px;padding:13px 16px;
+  font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(3,105,161,.3);
+  -webkit-tap-highlight-color:transparent;
+}
+.gm-btn-icon{font-size:20px;}
+.gm-btn-main{display:block;font-size:13px;}
+.gm-btn-sub{display:block;font-size:10px;opacity:.8;font-weight:600;margin-top:1px;}
+
+/* ── FOOTER ── */
+.footer{max-width:860px;margin:14px auto 0;padding:0 11px;}
+.fbox{
+  background:linear-gradient(135deg,#0369A1,#0284C7);
+  border-radius:16px;padding:16px;
+  box-shadow:0 4px 16px rgba(3,105,161,.25);
+}
+.ftitle{color:#FDE68A;font-weight:900;font-size:13px;margin-bottom:9px;letter-spacing:.3px;}
+.fbox p{font-size:10px;color:rgba(255,255,255,.85);line-height:1.9;font-weight:600;}
+.fbox strong{color:#FDE68A;}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;top:11px;left:11px;right:11px;z-index:9999;pointer-events:none;}
+.toast{padding:11px 15px;border-radius:11px;font-size:12px;color:#fff;font-weight:700;box-shadow:0 5px 22px rgba(0,0,0,.2);animation:tslide .3s cubic-bezier(.34,1.56,.64,1);pointer-events:auto;}
+@keyframes tslide{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ── BOTTOM NAV ── */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:900;
+  background:rgba(255,255,255,.95);
+  border-top:2px solid rgba(14,165,233,.2);
+  display:flex;height:58px;padding-bottom:env(safe-area-inset-bottom);
+  backdrop-filter:blur(16px);
+  box-shadow:0 -4px 20px rgba(0,0,0,.08);
+}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border:none;background:none;padding:4px 2px;-webkit-tap-highlight-color:transparent;transition:opacity .15s;}
+.bnav-btn:active{opacity:.6;}
+.bnav-icon{font-size:19px;line-height:1;}
+.bnav-lbl{font-size:8px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;min-height:100vh;padding-bottom:72px;}
+.page.active{display:block;}
+.app{padding-bottom:0!important;}
+
+/* ── PAGE HEADERS ── */
+.page-hdr{
+  background:linear-gradient(135deg,#0369A1,#0EA5E9,#38BDF8);
+  border-bottom:3px solid var(--sun);
+  padding:18px 15px 14px;text-align:center;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(3,105,161,.2);
+}
+.page-hdr h2{
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;
+  text-shadow:0 1px 4px rgba(0,0,0,.15);
+}
+.page-hdr p{font-size:11px;color:rgba(255,255,255,.85);margin-top:3px;font-weight:600;}
+.page-body{padding:13px 13px;max-width:860px;margin:0 auto;}
+
+/* ── HEATMAP ── */
+.heatmap-intro{background:rgba(255,255,255,.7);border:1px solid rgba(14,165,233,.2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:11px;color:#0C4A6E;font-weight:600;line-height:1.65;backdrop-filter:blur(8px);}
+.heatmap-grid{display:flex;flex-direction:column;gap:6px;}
+.hm-row{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);display:grid;grid-template-columns:64px 1fr 80px;align-items:stretch;}
+.hm-date{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;font-weight:900;color:#fff;}
+.hm-date-dow{font-size:8px;letter-spacing:1px;text-transform:uppercase;opacity:.85;}
+.hm-date-d{font-size:18px;line-height:1;}
+.hm-date-mon{font-size:8px;opacity:.85;text-transform:uppercase;}
+.hm-info{padding:10px 12px;display:flex;flex-direction:column;justify-content:center;}
+.hm-park{font-size:12px;font-weight:800;color:#0C4A6E;line-height:1.3;}
+.hm-detail{font-size:10px;color:#64748B;font-weight:600;margin-top:3px;line-height:1.4;}
+.hm-crowd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;}
+.hm-crowd-icon{font-size:20px;line-height:1;}
+.hm-crowd-lbl{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;text-align:center;}
+.hm-crowd-bar{display:flex;gap:2px;margin-top:4px;}
+.hm-dot{width:7px;height:7px;border-radius:50%;background:#E2E8F0;}
+.hm-dot.on{background:currentColor;}
+.hm-clickable:active{opacity:.85;}
+.hm-legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;padding:10px;background:rgba(255,255,255,.6);border-radius:10px;}
+.hm-leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#475569;font-weight:700;}
+.hm-leg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* ── CHECKLIST ── */
+.check-intro{background:linear-gradient(135deg,#FEE2E2,#FFEDD5);border:2px solid #F87171;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start;}
+.check-intro-icon{font-size:22px;flex-shrink:0;}
+.check-intro-text{font-size:11px;color:#7F1D1D;font-weight:700;line-height:1.55;}
+.check-section{margin-bottom:18px;}
+.check-sec-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.check-sec-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.check-sec-title{font-size:13px;font-weight:900;color:#0C4A6E;}
+.check-progress{font-size:11px;color:#64748B;font-weight:700;margin-left:auto;}
+.check-item{background:#fff;border-radius:10px;margin-bottom:5px;display:flex;align-items:flex-start;gap:10px;padding:11px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s,background .15s;border:1px solid rgba(0,0,0,.04);}
+.check-item.done{opacity:.5;background:#F8FAFC;}
+.check-item.urgent{border-left:3px solid #F87171;background:#FFF5F5;}
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid #CBD5E1;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;font-size:12px;color:#fff;}
+.check-item.done .check-box{background:#16A34A;border-color:#16A34A;}
+.check-item.urgent .check-box{border-color:#FCA5A5;}
+.check-title{font-size:12px;font-weight:800;color:#0C4A6E;line-height:1.3;margin-bottom:2px;}
+.check-desc{font-size:10px;color:#64748B;line-height:1.5;font-weight:600;}
+.check-item.done .check-title,.check-item.done .check-desc{text-decoration:line-through;color:#94A3B8;}
+
+/* ── MENU GUIDE ── */
+.menu-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.menu-filter-btn{padding:6px 12px;border-radius:20px;font-size:10px;font-weight:800;border:2px solid transparent;cursor:pointer;font-family:'Nunito',sans-serif;-webkit-tap-highlight-color:transparent;transition:all .15s;background:#fff;color:#475569;border-color:#E2E8F0;}
+.menu-filter-btn.on{color:#fff;border-color:transparent;}
+.restaurant-card{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.04);}
+.rc-hdr{padding:12px 14px 8px;border-bottom:1px solid #F1F5F9;}
+.rc-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px;}
+.rc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.rc-name{font-size:14px;font-weight:900;color:#0C4A6E;line-height:1.2;}
+.rc-location{font-size:10px;color:#64748B;font-weight:600;margin-top:2px;}
+.rc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.rc-tag{border-radius:20px;padding:2px 8px;font-size:9px;font-weight:800;}
+.rc-tag-adr{background:#FEF9C3;color:#A16207;border:1px solid #FDE047;}
+.rc-tag-book{background:#EEF2FF;color:#4338CA;}
+.rc-tag-incl{background:#DCFCE7;color:#15803D;}
+.rc-tag-qs{background:#F3E8FF;color:#7E22CE;}
+.rc-tag-bar{background:#FFE4E6;color:#BE123C;}
+.rc-body{padding:8px 14px 12px;}
+.rc-desc{font-size:11px;color:#334155;font-weight:600;line-height:1.55;margin-bottom:8px;}
+.rc-items-title{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:#94A3B8;margin-bottom:5px;}
+.rc-items{display:flex;flex-direction:column;gap:4px;}
+.rc-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #F8FAFC;}
+.rc-item:last-child{border-bottom:none;}
+.rc-item-name{font-size:11px;font-weight:800;color:#0C4A6E;flex:1;}
+.rc-item-price{font-size:11px;font-weight:900;color:#16A34A;white-space:nowrap;}
+.rc-item-desc{font-size:9px;color:#94A3B8;font-weight:600;margin-top:1px;}
+.rc-tip{background:#FEF9C3;border-left:3px solid #EAB308;border-radius:0 8px 8px 0;padding:7px 10px;margin-top:8px;font-size:10px;color:#78350F;font-weight:700;line-height:1.5;}
+.rc-price-range{font-size:10px;font-weight:800;margin-left:auto;white-space:nowrap;}
+
+@media(max-width:380px){
+  .srow{grid-template-columns:92px 1fr;}
+  .card-hdr{grid-template-columns:56px 1fr auto;}
+}
+</style>
+</head>
+<body>
+<div id="pg-itinerary" class="page active"><div class="app">
+
+<div class="hdr">
+  <span class="hdr-palm">🌴</span>
+  <h1>Florida Holiday 2026</h1>
+  <div class="hdr-sub">Orange Lake Resort · Hire car + SunPass · 5–19 September</div>
+  <div class="stats" id="stats"></div>
+<div class="countdown" id="countdown"></div>
+<div class="cd-msg" id="cd-msg"></div>
+</div>
+
+<div class="lgd" id="lgd"></div>
+
+<div class="wp-notice">
+  <div class="wp-icon">🏊</div>
+  <div class="wp-text">
+    <strong>Water Park Alert – Action Required</strong>
+    Both Blizzard Beach and Typhoon Lagoon are confirmed open through 8 Sep 2026. Disney has not yet announced which closes first after Sep 8. Day 2 is provisionally Blizzard Beach and Day 8 Typhoon Lagoon – swap them once Disney announces. Visit whichever is closing first!
+  </div>
+</div>
+
+<div class="budget-panel" id="budget-panel"></div>
+<div class="days" id="days"></div>
+
+<div class="footer">
+  <div class="fbox">
+    <div class="ftitle">📌 Key Reminders</div>
+    <p><strong>Book NOW via My Disney Experience app:</strong> Sci-Fi Dine In Theater (Hollywood Studios) · Biergarten Restaurant (Epcot) · Be Our Guest (Magic Kingdom) · Kilimanjaro Safari Lightning Lane (Animal Kingdom)</p>
+    <p><strong>Busch Gardens shuttle:</strong> FREE daily shuttle from SeaWorld car park · Reserve: 800-221-1339</p>
+    <p><strong>Disney parking:</strong> ONE $35 fee covers ALL 4 Disney theme parks and water parks all day</p>
+    <p><strong>Epic Universe:</strong> Download Universal app before travel · Virtual Line from park open · Allow a full day</p>
+    <p><strong>Water parks:</strong> Watch Disney's announcement for which of Blizzard Beach or Typhoon Lagoon closes first after Sep 8 – visit that one first on Day 2!</p>
+    <p><strong>SunPass:</strong> Activate immediately on hire car collection – handles all Florida toll roads automatically</p>
+  </div>
+</div>
+</div>
+
+</div></div>
+<div class="toast-wrap" id="tw"></div>
+
+<script>
+const ORIG = "8505 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34747";
+const ACT = {"Blizzard Beach": {"cluster": "water", "parking": "$35 Disney (all parks)", "provisional": true, "provisional_note": "\u26a0\ufe0f PROVISIONAL \u2013 awaiting Disney closure announcement for after Sep 8. May swap with Typhoon Lagoon. Visit whichever is closing first!", "tip": "Both water parks confirmed open through at least Sep 8 2026. Arrive at 10am opening \u2013 Summit Plummet queues double by 11:30. Afternoon storms clear the park naturally.", "slots": {"breakfast": "Golden Corral (great value buffet \u2013 1.5 mi on US-192)", "morning": "Blizzard Beach \u2013 arrive at opening", "lunch": "Blizzard Beach \u2013 in-park dining", "afternoon": "Blizzard Beach \u2013 afternoon session", "dinner": "**Top Golf I-Drive (book ahead \u2013 topgolf.com)", "evening": "**Top Golf \u2013 evening entertainment", "night": "Villa"}, "route": {"dest": "Blizzard Beach", "addr": "1534 Blizzard Beach Dr, Orlando, FL 32836", "distance": "8 mi", "time": "12\u201318 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 (Irlo Bronson Hwy)", "Pass Animal Kingdom area \u2013 follow Disney signs", "Turn onto Blizzard Beach Dr / W Buena Vista Dr", "Blizzard Beach entrance on right \u2013 FREE parking"], "note": "Blizzard Beach is near Animal Kingdom \u2013 only 8 miles. No tolls. Same $35 Disney parking covers all 4 theme parks and both water parks on same day.", "color": "#1565C0"}, "attr": {"tip": "Arrive at 10am opening \u2013 Summit Plummet queues double by 11:30am. Afternoon storms (2\u20134pm) clear the park naturally.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udfbf", "name": "Summit Plummet", "desc": "One of the world's tallest free-fall slides \u2013 120ft drop at 60mph. Do this FIRST before the queue builds.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0a", "name": "Slush Gusher", "desc": "Twin-humped speed slide next to Summit Plummet. Slightly less intense but still exhilarating.", "tags": ["thrill"]}, {"icon": "\ud83c\udfc4", "name": "Teamboat Springs", "desc": "World's longest family white-water raft ride. Great for groups \u2013 everyone can ride together.", "tags": ["family"]}]}, {"title": "Relaxing and Family", "items": [{"icon": "\ud83c\udfd6\ufe0f", "name": "Melt-Away Bay Wave Pool", "desc": "Disney's largest wave pool. Relax on sandy beach or brave the 6-foot waves.", "tags": ["family", "water"]}, {"icon": "\ud83d\udef6", "name": "Cross Country Creek", "desc": "Lazy river encircling the whole park. Grab a tube and float the whole circuit \u2013 perfect mid-afternoon.", "tags": ["family", "water"]}, {"icon": "\u2744\ufe0f", "name": "Tike's Peak", "desc": "Dedicated kids splash area with mini slides and fountains. Perfect for little ones.", "tags": ["family"]}]}, {"title": "Dining", "items": [{"icon": "\ud83c\udf54", "name": "Lottawatta Lodge", "desc": "Main counter-service restaurant. Burgers, wraps, salads and kids meals. Order via My Disney Experience app to skip the queue.", "tags": ["food"]}, {"icon": "\ud83c\udf66", "name": "Arctic Expeditions", "desc": "Ice creams, frozen treats and snacks near the wave pool area.", "tags": ["food"]}]}]}}, "Typhoon Lagoon": {"cluster": "water", "parking": "$35 Disney (all parks)", "tip": "Crush n Gusher always has the longest queue \u2013 ride it first. The Shark Reef snorkelling is unique to this park and completely free with admission.", "slots": {"breakfast": "Golden Corral (great value buffet)", "morning": "Typhoon Lagoon \u2013 arrive early", "lunch": "Typhoon Lagoon \u2013 Leaning Palms restaurant", "afternoon": "Typhoon Lagoon \u2013 afternoon session", "dinner": "**Top Golf I-Drive (book ahead)", "evening": "**Top Golf", "night": "Villa"}, "route": {"dest": "Typhoon Lagoon", "addr": "1145 E Buena Vista Dr, Lake Buena Vista, FL 32830", "distance": "10 mi", "time": "14\u201320 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn onto Buena Vista Dr toward Disney Springs area", "Follow Disney signs to Typhoon Lagoon", "FREE standard parking"], "note": "Typhoon Lagoon is next to Disney Springs. No tolls. Same $35 Disney fee covers everything.", "color": "#f57f17"}, "attr": {"tip": "Crush n Gusher always has the longest queue \u2013 ride it first thing. Shark Reef snorkelling is unmissable and free with admission.", "tip_color": "#FFF9E0", "tip_border": "#f57f17", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udf00", "name": "Crush n Gusher", "desc": "The park's headline coaster-style water ride with three different tube slides. Longest queues \u2013 go first!", "tags": ["thrill", "book"]}, {"icon": "\ud83c\udfc4", "name": "Humunga Kowabunga", "desc": "Three near-vertical free-fall body slides from Mount Mayday. Fastest ride in the park.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0a", "name": "Miss Adventure Falls", "desc": "Family raft adventure through tropical scenes and waterfalls. Great for all ages.", "tags": ["family"]}]}, {"title": "Unique Experiences", "items": [{"icon": "\ud83e\udd88", "name": "Shark Reef Snorkelling", "desc": "Snorkel among real tropical fish and small sharks in a saltwater habitat. FREE with park admission. Gear provided. Unmissable!", "tags": ["animal", "family"]}, {"icon": "\ud83c\udf0a", "name": "Typhoon Lagoon Surf Pool", "desc": "One of the world's largest wave pools generating 6-foot waves. Iconic centrepiece of the park.", "tags": ["family", "water"]}, {"icon": "\ud83d\udef6", "name": "Castaway Creek", "desc": "Lazy river circuit around the park. 20-minute float through grottos and rain curtains.", "tags": ["family", "water"]}]}, {"title": "Dining", "items": [{"icon": "\ud83c\udf55", "name": "Leaning Palms", "desc": "Main dining area \u2013 pizza, hot dogs, burgers and sandwiches. Mobile order available via My Disney Experience.", "tags": ["food"]}, {"icon": "\ud83e\udd64", "name": "Let's Go Slurpin", "desc": "Swim-up bar in the wave pool area. Cocktails, mocktails and snacks.", "tags": ["food"]}]}]}}, "SeaWorld Orlando": {"cluster": "seaworld", "parking": "$0 FREE (SeaWorld)", "tip": "Tuesday and Wednesday are SeaWorld's quietest days. Buy All Day Dining add-on before travel for best value.", "slots": {"breakfast": "McDonalds drive-through (US-192 / I-Drive)", "morning": "SeaWorld Orlando \u2013 morning session", "lunch": "**All Day Dining SeaWorld (buy in advance online)", "afternoon": "SeaWorld Orlando \u2013 afternoon session", "dinner": "Cici's Pizza (I-Drive \u2013 great value)", "evening": "Winter Summerland Mini Golf (Disney area, 10 min)", "night": "Villa"}, "route": {"dest": "SeaWorld Orlando", "addr": "7007 Sea Harbor Dr, Orlando, FL 32821", "distance": "13 mi", "time": "18\u201325 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads needed", "roads": [], "steps": ["Head west on US-192 for approx 2 miles", "Take I-4 East \u2013 Exit 71 (SeaWorld / Aquatica)", "Bear right onto Central Florida Pkwy", "SeaWorld entrance on right. Aquatica directly across street. FREE parking."], "note": "No toll roads needed. Aquatica is directly opposite SeaWorld in the same free car park.", "color": "#1565c0"}, "attr": {"tip": "Ice Breaker and Mako have the longest queues \u2013 ride both within the first 90 minutes. The dolphin feeding experience is free and happens throughout the day at Dolphin Nursery.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Thrill Rides", "items": [{"icon": "\ud83c\udfa2", "name": "Ice Breaker", "desc": "4 launches including one backwards \u2013 the park's newest coaster and most popular. Join the queue as soon as the park opens.", "tags": ["thrill"]}, {"icon": "\ud83e\udd88", "name": "Mako", "desc": "Florida's tallest, fastest, longest hypercoaster. Smooth, relentless speed. Front row for the best experience.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0a", "name": "Manta", "desc": "Flying coaster where you're face-down, suspended like a manta ray. Unique sensation \u2013 great queue-line aquarium too.", "tags": ["thrill"]}]}, {"title": "Animal Experiences", "items": [{"icon": "\ud83d\udc2c", "name": "Dolphin Nursery", "desc": "Watch dolphins up close from a poolside viewing area. Free dolphin feeding experiences run throughout the day \u2013 ask a cast member for times.", "tags": ["animal", "family"]}, {"icon": "\ud83e\uddad", "name": "Pacific Point Preserve", "desc": "Rocky beach habitat with California sea lions and harbour seals. Feeding available for purchase.", "tags": ["animal", "family"]}, {"icon": "\ud83d\udc27", "name": "Antarctica Empire of the Penguin", "desc": "Interactive dark ride followed by a penguin habitat with real penguins. Great for kids.", "tags": ["family", "animal"]}]}, {"title": "Shows", "items": [{"icon": "\ud83c\udfad", "name": "Orca Encounter", "desc": "Educational orca presentation with up-close views. Check daily schedule.", "tags": ["show", "animal"]}, {"icon": "\ud83c\udfaa", "name": "Pets Ahoy", "desc": "Hilarious show starring rescued cats, dogs, pigs and birds performing tricks. Perfect for families.", "tags": ["show", "family"]}]}]}}, "Aquatica Water Park": {"cluster": "seaworld", "parking": "$0 FREE (SeaWorld lot)", "tip": "Aquatica is directly across Central Florida Pkwy from SeaWorld \u2013 same FREE car park. Combine with SeaWorld on the same day.", "slots": {"breakfast": "McDonalds drive-through", "morning": "Aquatica Water Park \u2013 morning session", "lunch": "Aquatica \u2013 Waterstone Grill", "afternoon": "Aquatica Water Park \u2013 afternoon session", "dinner": "Olive Garden (I-Drive, 10 min)", "evening": "I-Drive \u2013 evening stroll", "night": "Villa"}, "route": {"dest": "Aquatica Orlando", "addr": "5800 Water Play Way, Orlando, FL 32821", "distance": "13 mi", "time": "18\u201325 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Take I-4 East \u2013 Exit 71", "Bear right onto Central Florida Pkwy", "Aquatica on LEFT, SeaWorld on RIGHT. Same FREE car park."], "note": "Identical route to SeaWorld. Park in the SeaWorld car park \u2013 it covers both Aquatica and SeaWorld for FREE.", "color": "#1565c0"}, "attr": {"tip": "Ihu's Breakaway Falls has the longest queue of the day \u2013 do it first. The Walkabout Waters kids area is excellent for little ones and never has a queue.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udfaf", "name": "Ihu's Breakaway Falls", "desc": "World's tallest multi-drop waterslide \u2013 randomised trapdoor drop from 80ft. The park's signature thrill ride.", "tags": ["thrill"]}, {"icon": "\ud83c\udf00", "name": "Taumata Racer", "desc": "8-lane racing slide \u2013 great fun competing against the whole family at once.", "tags": ["thrill", "family"]}, {"icon": "\ud83c\udf0a", "name": "Walhalla Wave", "desc": "Massive 6-person family raft down a river and into an enclosed tube. Can all ride together.", "tags": ["family", "water"]}]}, {"title": "Relaxing Options", "items": [{"icon": "\ud83c\udfdd\ufe0f", "name": "Cutback Cove and Big Surf Shores", "desc": "Two connected wave pools with different wave patterns. Beach areas for sunbathing between rides.", "tags": ["family", "water"]}, {"icon": "\ud83d\udef6", "name": "Roa's Rapids", "desc": "Fast-flowing lazy river \u2013 more action than a typical lazy river. Single tubes only.", "tags": ["family", "water"]}]}, {"title": "Kids", "items": [{"icon": "\ud83e\udd98", "name": "Walkabout Waters", "desc": "Giant interactive splash zone with tipping bucket, slides and water cannons. Kids absolutely love it and there's never a queue.", "tags": ["family"]}]}]}}, "Busch Gardens Tampa": {"cluster": "seaworld", "parking": "$0 FREE (SeaWorld lot + free BG shuttle)", "tip": "MONDAY is quietest day at Busch Gardens. Park at SeaWorld (FREE) and take the FREE daily shuttle \u2013 call 800-221-1339 to reserve.", "slots": {"breakfast": "**All Day Dining Busch Gardens (pre-purchase at BuschGardens.com)", "morning": "Park at SeaWorld then take free shuttle to Busch Gardens Tampa", "lunch": "**All Day Dining Busch Gardens", "afternoon": "Busch Gardens Tampa \u2013 afternoon session", "dinner": "**All Day Dining Busch Gardens", "evening": "Return shuttle from BG Tampa to SeaWorld car park", "night": "Villa"}, "route": {"dest": "Park at SeaWorld then FREE shuttle to Busch Gardens Tampa", "addr": "7007 Sea Harbor Dr, Orlando, FL 32821", "distance": "13 mi to SeaWorld + 75 mi shuttle to BG", "time": "20 min drive + 75-90 min shuttle", "toll_free": false, "toll_est": "$0-$3 SunPass (I-4 West Express optional)", "roads": ["I-4 West Express lanes (optional, SunPass auto)"], "steps": ["Drive to SeaWorld Orlando \u2013 same FREE parking as SeaWorld days", "Board the FREE daily shuttle to Busch Gardens Tampa at SeaWorld car park", "Shuttle runs via I-4 West taking 75-90 min each way", "Return shuttle departs Busch Gardens early evening", "MUST reserve: call 800-221-1339 or ask at SeaWorld guest services"], "note": "You do NOT drive to Busch Gardens. Park at SeaWorld (FREE) and take the shuttle. Busch Gardens is 75 miles from Orlando so plan for a full day.", "color": "#1565c0"}, "attr": {"tip": "Monday is the quietest day of the week at Busch Gardens \u2013 you will notice dramatically shorter queues. Cheetah Hunt and Montu both hit 45+ min waits on weekends but often walk-on on Mondays.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Headline Coasters", "items": [{"icon": "\ud83d\udc06", "name": "Cheetah Hunt", "desc": "Launched coaster through the savannah \u2013 three launches, 65mph and a Zero-G roll. The park's most popular ride. Do it first!", "tags": ["thrill"]}, {"icon": "\ud83e\udd85", "name": "Montu", "desc": "One of the world's best inverted coasters. 7 inversions and relentlessly smooth. Front row is exceptional.", "tags": ["thrill"]}, {"icon": "\ud83d\udc0a", "name": "Tigris", "desc": "Triple-launch coaster with a 150ft top-hat element. Short but supremely intense.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0b", "name": "SheiKra", "desc": "90-degree vertical drop coaster \u2013 you hang face-down at the top for 3 seconds before the drop. Iconic.", "tags": ["thrill"]}]}, {"title": "Animal Experiences", "items": [{"icon": "\ud83e\udd81", "name": "Serengeti Plain Safari", "desc": "Tram or truck safari through a real African savannah with giraffes, rhinos, zebras and hippos roaming free. Book at the park gate!", "tags": ["animal", "family", "book"]}, {"icon": "\ud83d\udc18", "name": "Cheetah Run", "desc": "See real cheetahs up close in a natural habitat alongside Cheetah Hunt coaster. Free with park admission.", "tags": ["animal", "family"]}, {"icon": "\ud83e\udd92", "name": "Edge of Africa", "desc": "Walkthrough animal habitat with lions, meerkats, hippos and African wildlife. One of the best zoo experiences in Florida.", "tags": ["animal", "family"]}]}, {"title": "Family Rides", "items": [{"icon": "\ud83c\udf00", "name": "Kumba", "desc": "Classic roaring coaster \u2013 7 inversions. A genuine icon of Florida theme park history.", "tags": ["thrill"]}, {"icon": "\ud83d\udea2", "name": "Stanley Falls Flume", "desc": "Log flume ride with a big splash finale. Great way to cool down.", "tags": ["family", "water"]}]}]}}, "Epic Universe": {"cluster": "universal", "parking": "$30 Universal", "tip": "Thursday is the quietest day. Download Universal app and use Virtual Line from the moment the park opens. Allow a FULL day.", "slots": {"breakfast": "Villa / quick McDonalds on US-192", "morning": "Epic Universe \u2013 morning session", "lunch": "Epic Universe \u2013 in-park dining", "afternoon": "Epic Universe \u2013 afternoon session", "dinner": "Epic Universe \u2013 evening session", "evening": "Epic Universe / Universal CityWalk", "night": "Villa"}, "route": {"dest": "Epic Universe", "addr": "14980 Universal Blvd, Orlando, FL 32819", "distance": "18 mi", "time": "25\u201335 min", "toll_free": false, "toll_est": "$2-$4 SunPass (SR-417 GreeneWay)", "roads": ["SR-417 GreeneWay (approx $1-$2 SunPass, open road tolling)"], "steps": ["Head west on US-192", "Take I-4 East toward Orlando", "Exit 74A \u2013 Universal Blvd South (Epic Universe specific \u2013 do NOT use Exit 75A for main Universal)", "Follow Epic Universe parking signs", "$30/day parking covers Epic Universe AND Universal Studios FL / Islands of Adventure"], "note": "Epic Universe is on a SEPARATE campus from the main Universal parks. Use Exit 74A specifically. $30 parking covers both Universal campuses on same day.", "color": "#6a1b9a"}, "attr": {"tip": "Use the Universal app Virtual Line system from the MOMENT the park opens \u2013 Mario Kart and Battle at the Ministry fill up within 15 minutes of opening. Have the app ready before you walk through the gate.", "tip_color": "#F3E5F5", "tip_border": "#6A1B9A", "sections": [{"title": "Super Nintendo World", "items": [{"icon": "\ud83c\udfce\ufe0f", "name": "Mario Kart: Bowser's Challenge", "desc": "AR Mario Kart ride using mixed reality headsets to race through classic game levels. The park's most popular attraction \u2013 Virtual Line fills within 15 min of opening!", "tags": ["family", "book"]}, {"icon": "\ud83c\udf44", "name": "Yoshi's Adventure", "desc": "Family ride through Yoshi's island collecting fruits. Great for younger children.", "tags": ["family"]}]}, {"title": "Ministry of Magic", "items": [{"icon": "\u26a1", "name": "Battle at the Ministry of Magic", "desc": "Revolutionary screen-based dark ride set in the Harry Potter wizarding world. The most technologically advanced theme park ride in existence. Virtual Line essential.", "tags": ["family", "book"]}]}, {"title": "How to Train Your Dragon", "items": [{"icon": "\ud83d\udc09", "name": "Hiccup's Wing Gliders", "desc": "Soaring flight coaster over the Isle of Berk with stunning views. Smooth family coaster.", "tags": ["family"]}, {"icon": "\ud83d\udd25", "name": "Dragon Racer's Rally", "desc": "High-speed dragon coaster racing through the cliffs and sea stacks of Berk. Excellent family thrill.", "tags": ["thrill", "family"]}]}, {"title": "Dark Universe and Celestial Park", "items": [{"icon": "\ud83e\udddf", "name": "Monsters Unchained", "desc": "Immersive dark ride through the Universal Monsters universe. Atmospheric and genuinely intense.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0c", "name": "Starfall Racers", "desc": "Dueling coaster above the park's central lake. The park's headline thrill ride \u2013 launched and inverted.", "tags": ["thrill"]}]}]}}, "Universal Studios Florida": {"cluster": "universal", "parking": "$30 Universal", "tip": "Wednesday quietest day at Universal Studios. $30 parking covers Universal Studios AND Islands of Adventure.", "slots": {"breakfast": "Villa / McDonalds en route", "morning": "Universal Studios Florida \u2013 morning session", "lunch": "Universal Studios \u2013 The Leaky Cauldron or Fast Food Boulevard", "afternoon": "Universal Studios Florida \u2013 afternoon session", "dinner": "CityWalk restaurants", "evening": "Universal CityWalk", "night": "Villa"}, "route": {"dest": "Universal Studios Florida", "addr": "6000 Universal Blvd, Orlando, FL 32819", "distance": "17 mi", "time": "22\u201330 min", "toll_free": false, "toll_est": "$2-$4 SunPass (SR-417)", "roads": ["SR-417 GreeneWay (approx $1-$2 SunPass)"], "steps": ["Head west on US-192", "Take I-4 East toward Orlando", "Exit 75A \u2013 Universal Blvd (main Universal exit)", "Follow signs to main Universal parking structure", "$30/day covers Universal Studios FL, Islands of Adventure and Epic Universe"], "note": "One $30 parking fee covers all Universal parks. SunPass handles SR-417 tolls automatically.", "color": "#6a1b9a"}, "attr": {"tip": "Harry Potter and the Escape from Gringotts always has the longest queue. Ride it first using Express Pass or by arriving right at opening.", "tip_color": "#F3E5F5", "tip_border": "#6A1B9A", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\u26a1", "name": "Harry Potter and the Escape from Gringotts", "desc": "Multi-dimensional thrill ride through the vaults of Gringotts Bank. The park's best ride \u2013 combines 3D screens with physical drops and fire effects.", "tags": ["thrill", "family", "book"]}, {"icon": "\ud83c\udfac", "name": "Revenge of the Mummy", "desc": "Classic indoor rollercoaster in total darkness with pyrotechnics. Short but intense.", "tags": ["thrill"]}, {"icon": "\ud83d\udc7d", "name": "MEN IN BLACK Alien Attack", "desc": "Interactive shooting dark ride \u2013 compete with your carriage for highest score. Great fun for all ages.", "tags": ["family"]}]}, {"title": "Wizarding World \u2013 Diagon Alley", "items": [{"icon": "\ud83d\udc09", "name": "Diagon Alley", "desc": "Explore Gringotts Bank, Ollivanders wand shop, Weasleys Wizard Wheezes and dozens of themed shops and restaurants. Allow 1-2 hours.", "tags": ["family"]}, {"icon": "\ud83c\udf7a", "name": "Butterbeer", "desc": "Try the iconic Butterbeer \u2013 available hot, cold or frozen. The Leaky Cauldron restaurant is the best dining in the park.", "tags": ["food"]}]}]}}, "Islands of Adventure": {"cluster": "universal", "parking": "$30 Universal", "tip": "$30 parking covers both Universal parks. Join the Hagrid's virtual queue the moment the park opens.", "slots": {"breakfast": "Villa / McDonalds en route", "morning": "Islands of Adventure \u2013 morning session", "lunch": "Three Broomsticks (Hogsmeade)", "afternoon": "Islands of Adventure \u2013 afternoon session", "dinner": "CityWalk restaurants", "evening": "Universal CityWalk", "night": "Villa"}, "route": {"dest": "Islands of Adventure", "addr": "6000 Universal Blvd, Orlando, FL 32819", "distance": "17 mi", "time": "22\u201330 min", "toll_free": false, "toll_est": "$2-$4 SunPass (SR-417)", "roads": ["SR-417 GreeneWay (approx $1-$2 SunPass)"], "steps": ["Head west on US-192", "Take I-4 East toward Orlando", "Exit 75A \u2013 Universal Blvd", "Follow main Universal parking signs", "Same parking structure as Universal Studios Florida"], "note": "Same parking structure as Universal Studios. One $30 fee for the whole day at both parks.", "color": "#6a1b9a"}, "attr": {"tip": "Hagrid's Magical Creatures Motorbike Adventure needs a Virtual Line reservation via the Universal app \u2013 open the app the moment you enter the park gates.", "tip_color": "#F3E5F5", "tip_border": "#6A1B9A", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udfcd\ufe0f", "name": "Hagrid's Magical Creatures Motorbike Adventure", "desc": "Consistently voted the world's best theme park ride. Ride through the Forbidden Forest on a motorbike sidecar past magical creatures. Virtual Line via app is ESSENTIAL.", "tags": ["thrill", "family", "book"]}, {"icon": "\ud83d\ude80", "name": "VelociCoaster", "desc": "The most intense coaster in the park \u2013 12 inversions and 70mph. Front row over the lagoon is breathtaking.", "tags": ["thrill"]}, {"icon": "\ud83d\udd77\ufe0f", "name": "The Amazing Adventures of Spider-Man", "desc": "Classic multi-sensory dark ride through New York with 3D screens and physical effects. A park icon.", "tags": ["family"]}]}, {"title": "Wizarding World \u2013 Hogsmeade", "items": [{"icon": "\u26a1", "name": "Harry Potter and the Forbidden Journey", "desc": "Flying ride through Hogwarts castle. Incredible castle queue-line alone is worth the time.", "tags": ["thrill", "family", "book"]}, {"icon": "\ud83c\udfa2", "name": "Flight of the Hippogriff", "desc": "Outdoor family coaster with a view of Hogsmeade and Hogwarts. Great for slightly younger thrill seekers.", "tags": ["family"]}]}, {"title": "Family", "items": [{"icon": "\ud83c\udf0a", "name": "Jurassic Park River Adventure", "desc": "Boat ride with a massive 85ft drop finale \u2013 you will get soaked. Save this for a hot afternoon.", "tags": ["family", "water"]}]}]}}, "Epcot \u2013 Food and Wine Festival": {"cluster": "disney", "parking": "$35 Disney (all parks)", "tip": "Food and Wine Festival runs Sept-Nov. Book Biergarten ADR via My Disney Experience app. ONE $35 Disney fee covers all 4 parks.", "slots": {"breakfast": "**Biergarten Restaurant Epcot (book ADR on My Disney Experience app now!)", "morning": "Epcot \u2013 Food and Wine Festival", "lunch": "**Biergarten Restaurant Epcot", "afternoon": "Epcot \u2013 World Showcase", "dinner": "**Biergarten Restaurant (evening seating)", "evening": "Epcot \u2013 World Showcase evening", "night": "Villa"}, "route": {"dest": "Epcot", "addr": "200 Epcot Center Dr, Orlando, FL 32830", "distance": "9 mi", "time": "12\u201318 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 toward Disney", "Turn right onto Epcot Center Dr (well signposted from US-192)", "Follow Disney parking signs to Epcot parking plaza", "$35 one-time fee covers ALL Disney parks all day \u2013 keep your receipt"], "note": "Closest Disney theme park to Orange Lake Resort after Animal Kingdom \u2013 only 9 miles. No toll roads needed. ONE $35 daily fee covers MK, Epcot, Hollywood Studios, Animal Kingdom, Typhoon Lagoon and Blizzard Beach.", "color": "#2e7d32"}, "attr": {"tip": "The Food and Wine Festival booths open at 11am. The most popular booths (France, Japan, Ireland) get queues by noon \u2013 try them at opening or after 4pm.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Food and Wine Festival Highlights", "items": [{"icon": "\ud83c\udf7a", "name": "Germany Booth", "desc": "Schnitzel, bratwurst, apple strudel and German beers. One of the most popular booths \u2013 visit at 11am opening.", "tags": ["food"]}, {"icon": "\ud83e\udd50", "name": "France Booth", "desc": "Macarons, crepes, escargot and French wine. Authentically prepared. Queue moves quickly.", "tags": ["food"]}, {"icon": "\ud83c\udf63", "name": "Japan Booth", "desc": "Pork gyoza, teriyaki chicken and Japanese whisky. The teriyaki skewer is legendary.", "tags": ["food"]}, {"icon": "\ud83e\udd69", "name": "Ireland Booth", "desc": "Irish stew, cheese and Guinness flights. The seared scallop is excellent.", "tags": ["food"]}]}, {"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udf0d", "name": "Soarin Across America", "desc": "Hang-gliding flight simulation over stunning American landscapes. Lightning Lane recommended.", "tags": ["family", "book"]}, {"icon": "\ud83d\udc20", "name": "The Seas with Nemo and Friends", "desc": "Gentle dark ride through the coral reef \u2013 the actual aquarium throughout the ride is one of Disney's best.", "tags": ["family"]}, {"icon": "\ud83d\ude80", "name": "Guardians of the Galaxy Cosmic Rewind", "desc": "World's first reverse-launch rollercoaster with a 360-degree rotating ride vehicle. Virtual Queue or Lightning Lane \u2013 books out immediately.", "tags": ["thrill", "book"]}]}, {"title": "World Showcase", "items": [{"icon": "\ud83c\udf10", "name": "World Showcase Pavilions", "desc": "11 countries around the lagoon. Each has authentic food, merchandise, entertainment and cultural experiences. UK pavilion has a great pub!", "tags": ["family"]}, {"icon": "\u2728", "name": "Evening Spectacular", "desc": "Nightly spectacular on the World Showcase lagoon. Check the app for tonight's show time.", "tags": ["show"]}]}]}}, "Hollywood Studios": {"cluster": "disney", "parking": "$35 Disney (all parks)", "tip": "Book Sci-Fi Dine In Theater ADR 60 days before your visit via My Disney Experience. Rise of the Resistance Lightning Lane sells out every day \u2013 buy before you leave the villa.", "slots": {"breakfast": "Bob Evans (US-192, 3 mi away)", "morning": "Hollywood Studios \u2013 morning session", "lunch": "Hollywood Studios \u2013 in-park dining", "afternoon": "Hollywood Studios \u2013 afternoon session", "dinner": "**Sci-Fi Dine In Theater (book ADR 60 days ahead on My Disney Experience!)", "evening": "Hollywood Studios \u2013 Fantasmic! evening show", "night": "Villa"}, "route": {"dest": "Hollywood Studios", "addr": "351 S Studio Dr, Lake Buena Vista, FL 32830", "distance": "10 mi", "time": "14\u201320 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn right onto World Dr / Osceola Pkwy (well signposted)", "Follow Disney signs to Hollywood Studios parking", "$35 covers ALL Disney parks \u2013 Epcot and HS are 4 miles apart, easy to park hop"], "note": "Epcot and Hollywood Studios are only 4 miles apart and linked by a walkable path and Disney Skyliner. Great pair for a Park Hopper day (same $35 parking).", "color": "#2e7d32"}, "attr": {"tip": "Rise of the Resistance Lightning Lane sells out every single day \u2013 buy via My Disney Experience before you even leave the villa in the morning.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\u2b50", "name": "Star Wars Rise of the Resistance", "desc": "The most immersive theme park experience Disney has ever created. Multiple ride systems in one. GET LIGHTNING LANE BEFORE YOU ARRIVE.", "tags": ["thrill", "family", "book"]}, {"icon": "\ud83d\udc15", "name": "Slinky Dog Dash", "desc": "Launched family coaster through Andy's backyard. Great for all ages. Queues consistently 60-90 min \u2013 ride at opening.", "tags": ["family", "book"]}, {"icon": "\ud83d\uddfc", "name": "Tower of Terror", "desc": "Classic drop tower ride through a haunted hotel. Perfectly themed and unpredictable drop sequence. Do not miss it.", "tags": ["thrill"]}]}, {"title": "Star Wars Galaxy's Edge", "items": [{"icon": "\ud83d\ude80", "name": "Millennium Falcon Smugglers Run", "desc": "Fly the Millennium Falcon \u2013 you're the pilot. Much shorter queue than Rise of the Resistance and endlessly replayable.", "tags": ["family", "thrill"]}, {"icon": "\ud83c\udf7a", "name": "Oga's Cantina", "desc": "Real Star Wars bar \u2013 reservations required! Unique cocktails and non-alcoholic options. Book via My Disney Experience 60 days ahead.", "tags": ["food", "book"]}]}, {"title": "Shows", "items": [{"icon": "\ud83d\udd25", "name": "Fantasmic!", "desc": "Hollywood Hills Amphitheatre night show \u2013 water screens, fireworks, and Disney characters battling Maleficent. One of Disney's best shows. Check times on the app.", "tags": ["show"]}, {"icon": "\ud83c\udfac", "name": "Indiana Jones Epic Stunt Spectacular", "desc": "Live-action stunt show recreating classic Indy movie scenes. Audience volunteers included!", "tags": ["show", "family"]}]}]}}, "Animal Kingdom": {"cluster": "disney", "parking": "$35 Disney (all parks)", "tip": "Wednesday is Disney's quietest day. AK closes around 8pm \u2013 arrive early. Book Kilimanjaro Safari Lightning Lane the moment you enter the park.", "slots": {"breakfast": "iHOP (I-Drive) or Cracker Barrel (US-192, 2 mi)", "morning": "Animal Kingdom \u2013 morning session", "lunch": "Animal Kingdom \u2013 Flame Tree BBQ", "afternoon": "Animal Kingdom \u2013 afternoon session", "dinner": "Cheddars Scratch Kitchen (US-192, 3 mi, great value)", "evening": "Villa (Animal Kingdom closes around 8pm)", "night": "Villa"}, "route": {"dest": "Animal Kingdom", "addr": "2901 Osceola Pkwy, Orlando, FL 32830", "distance": "6 mi", "time": "10\u201314 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 for approx 2 miles", "Turn right onto Osceola Pkwy (free road, not tolled despite ramp signage)", "Follow Disney signs \u2013 Animal Kingdom clearly signposted", "Closest major Disney park to Orange Lake Resort!"], "note": "Animal Kingdom is the closest Disney park to your resort \u2013 only 6 miles, about 10 minutes. Osceola Pkwy is a free road. AK closes around 8pm so plan your day accordingly.", "color": "#2e7d32"}, "attr": {"tip": "Book Kilimanjaro Safari Lightning Lane the moment you enter the park \u2013 morning safaris offer the best wildlife activity as animals are most active in cooler temperatures.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Must-Do Experiences", "items": [{"icon": "\ud83e\udd92", "name": "Kilimanjaro Safari", "desc": "44-minute open-vehicle safari through a real African savannah with free-roaming lions, elephants, giraffes, hippos and rhinos. Book Lightning Lane immediately on arrival \u2013 the BEST thing in Animal Kingdom.", "tags": ["animal", "family", "book"]}, {"icon": "\ud83d\udcab", "name": "Avatar Flight of Passage", "desc": "Soaring banshee flight over Pandora \u2013 the most breathtaking ride experience at Walt Disney World. Lightning Lane sells out every day \u2013 buy before you arrive.", "tags": ["thrill", "book"]}, {"icon": "\ud83c\udf33", "name": "Na'vi River Journey", "desc": "Tranquil boat ride through the bioluminescent jungle of Pandora. Beautifully designed.", "tags": ["family"]}]}, {"title": "Animals and Nature", "items": [{"icon": "\ud83e\udd8d", "name": "Gorilla Falls Exploration Trail", "desc": "Self-guided walk through habitats with western lowland gorillas, hippos, naked mole rats and African birds. Free, no queue, absolutely unmissable.", "tags": ["animal", "family"]}, {"icon": "\ud83e\udd81", "name": "UP! A Great Bird Adventure", "desc": "Live bird show with real exotic birds performing alongside the UP characters. Check times on the app.", "tags": ["show", "animal", "family"]}, {"icon": "\ud83c\udfad", "name": "Festival of the Lion King", "desc": "Broadway-quality stage show with acrobatics, fire spinning and audience participation. One of Disney's best live shows.", "tags": ["show", "family"]}]}, {"title": "Thrill Rides", "items": [{"icon": "\ud83c\udfd4\ufe0f", "name": "Expedition Everest", "desc": "The park's headline coaster \u2013 races backwards in the dark chased by the Yeti. Smooth and thrilling.", "tags": ["thrill"]}, {"icon": "\ud83c\udf3f", "name": "Kali River Rapids", "desc": "White-water raft ride \u2013 YOU WILL GET SOAKED. Save for hottest part of the afternoon.", "tags": ["family", "water"]}]}]}}, "Magic Kingdom": {"cluster": "disney", "parking": "$35 Disney (all parks)", "tip": "AVOID Monday (busiest MK day of the week). Thursday is best. Park at TTC and take the monorail or ferry. Stay for Happily Ever After fireworks around 9:20pm.", "slots": {"breakfast": "Golden Corral (US-192, great value buffet)", "morning": "Magic Kingdom \u2013 morning session", "lunch": "Magic Kingdom \u2013 in-park dining", "afternoon": "Magic Kingdom \u2013 afternoon session", "dinner": "Magic Kingdom \u2013 in-park dining", "evening": "Magic Kingdom \u2013 evening and fireworks", "night": "Dave and Busters (I-Drive, 15 mi)"}, "route": {"dest": "Magic Kingdom (park at TTC \u2013 Transportation and Ticket Center)", "addr": "Transportation and Ticket Center, Walt Disney World, Orlando, FL 32830", "distance": "11 mi", "time": "15\u201322 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn right onto World Dr \u2013 follow blue Magic Kingdom Disney signs", "Park at Transportation and Ticket Center (TTC) \u2013 NOT at the park gate", "Take FREE monorail (7 min) OR FREE ferry boat (10 min) to Magic Kingdom entrance", "Allow an extra 15-20 min for this connection"], "note": "Magic Kingdom has no direct parking \u2013 you park at the TTC and connect via monorail or ferry. Allow extra time. The ferry is a lovely experience on a clear Florida morning!", "color": "#2e7d32"}, "attr": {"tip": "The Magic Kingdom is the most-visited theme park on Earth. Arrive at rope drop (9am) for 1-2 hours of near-empty rides. Space Mountain, Big Thunder Mountain and Seven Dwarfs Mine Train all hit 60+ min queues by 10:30am.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udfa2", "name": "Seven Dwarfs Mine Train", "desc": "The park's most popular ride \u2013 gentle but thrilling family coaster through the diamond mine. Lightning Lane sells out first \u2013 buy as soon as the park opens.", "tags": ["family", "thrill", "book"]}, {"icon": "\ud83d\ude80", "name": "Space Mountain", "desc": "Classic indoor dark coaster in near-total darkness. The original and still excellent.", "tags": ["thrill"]}, {"icon": "\u26cf\ufe0f", "name": "Big Thunder Mountain Railroad", "desc": "Excellent mine train coaster \u2013 often a shorter queue than Seven Dwarfs.", "tags": ["thrill", "family"]}]}, {"title": "Classic Experiences", "items": [{"icon": "\ud83c\udff4\u200d\u2620\ufe0f", "name": "Pirates of the Caribbean", "desc": "Iconic boat ride through a spectacular pirate raid. Never misses. Queue rarely exceeds 20 min.", "tags": ["family"]}, {"icon": "\ud83d\udc7b", "name": "Haunted Mansion", "desc": "Delightfully spooky classic dark ride with 999 happy haunts. Must-do.", "tags": ["family"]}]}, {"title": "Shows and Entertainment", "items": [{"icon": "\u2728", "name": "Happily Ever After Fireworks", "desc": "The best fireworks show in the world. 18-minute spectacular with projection mapping on Cinderella Castle plus pyrotechnics. Starts around 9:20pm. Find a spot on Main Street by 8:45pm.", "tags": ["show", "family"]}, {"icon": "\ud83c\udfba", "name": "Main Street Electrical Parade", "desc": "Classic night-time parade with illuminated floats. Check the app for tonight's showtimes.", "tags": ["show", "family"]}]}]}}, "Disney Springs (free)": {"cluster": "disney", "parking": "$0 FREE", "tip": "Disney Springs is completely FREE \u2013 no park ticket needed. Great for a rest afternoon, last-night shopping or a casual dinner. Rainforest Cafe and T-Rex Cafe are both walkable.", "slots": {"breakfast": "Villa / grab coffee at Springs", "morning": "Disney Springs \u2013 morning browse", "lunch": "Rainforest Cafe Disney Springs (no park ticket needed)", "afternoon": "Disney Springs \u2013 afternoon", "dinner": "The BOATHOUSE or T-Rex Cafe", "evening": "Disney Springs \u2013 evening waterfront", "night": "Villa"}, "route": {"dest": "Disney Springs", "addr": "1486 Buena Vista Dr, Lake Buena Vista, FL 32830", "distance": "10 mi", "time": "14\u201318 min", "toll_free": true, "toll_est": "$0 \u2013 FREE parking AND free entry", "roads": [], "steps": ["Head west on US-192", "Turn right onto Buena Vista Dr (Disney Springs signposted)", "Multiple FREE parking garages available", "No park ticket required \u2013 just walk in"], "note": "FREE parking and FREE entry at Disney Springs. Multiple garages all free. World of Disney store is the largest Disney shop in the world.", "color": "#2e7d32"}, "attr": {"tip": "Disney Springs is completely free to enter \u2013 no park ticket needed. It's the best kept secret for an affordable Disney day.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Dining and Drinks", "items": [{"icon": "\ud83c\udf3f", "name": "The BOATHOUSE", "desc": "Upscale waterfront dining \u2013 steaks, lobster, seafood. The outdoor amphicars (vintage cars that drive into the water) are a unique experience.", "tags": ["food", "book"]}, {"icon": "\ud83e\udd95", "name": "T-Rex Cafe", "desc": "Animatronic dinosaur restaurant \u2013 kids absolutely love it. Prehistoric decor with life-sized dinosaurs surrounding your table.", "tags": ["food", "family"]}, {"icon": "\ud83c\udf33", "name": "Rainforest Cafe", "desc": "Jungle-themed restaurant with animatronic animals and periodic thunder and rain effects. Great family lunch option.", "tags": ["food", "family"]}]}, {"title": "Shopping", "items": [{"icon": "\ud83c\udff0", "name": "World of Disney", "desc": "The largest Disney store on Earth. Every Disney character, film and merchandise imaginable. Plan 45+ minutes if you're serious shoppers.", "tags": ["family"]}]}, {"title": "Entertainment", "items": [{"icon": "\ud83c\udfad", "name": "Splitsville Luxury Lanes", "desc": "Upscale bowling alley with 30 lanes, billiards, dining and live entertainment.", "tags": ["family"]}]}]}}, "Orange Lake Resort (rest day)": {"cluster": "other", "parking": "$0 on-site", "tip": "Orange Lake has 4 pools, lazy river, waterslides, an 80-acre lake, tennis, golf and mini golf. A mid-trip rest day is essential for a 2-week holiday!", "slots": {"breakfast": "Orange Lake Resort \u2013 leisurely villa breakfast", "morning": "Orange Lake Resort \u2013 pools and leisure", "lunch": "Orange Lake Resort \u2013 on-site dining", "afternoon": "Orange Lake Resort \u2013 afternoon", "dinner": "**Senor Frogs (I-Drive, 15 mi \u2013 book table)", "evening": "Pirates Cove Mini Golf (I-Drive, 14 mi)", "night": "Villa"}, "route": {"dest": "Staying on-site today!", "addr": "8505 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34747", "distance": "0 mi", "time": "No driving today!", "toll_free": true, "toll_est": "$0 \u2013 rest day, stay on-site", "roads": [], "steps": ["No driving needed today!", "Orange Lake Resort: 4 pools, lazy river, waterslides, 80-acre lake with water sports", "Arnold Palmer designed 18-hole mini golf on site", "Tennis, volleyball, basketball courts on site", "Optional evening: Senor Frogs or Pirates Cove on I-Drive (approx 15 mi, 20 min via US-192 E then I-4)"], "note": "Rest and recharge day! Orange Lake has everything you need on-site. If heading to I-Drive in the evening, US-192 East to I-4 North is toll-free.", "color": "#424242"}, "attr": {"tip": "Do not underestimate the resort \u2013 it has 4 pools, waterslides, a lazy river, an 80-acre lake, tennis, golf and mini golf. A genuine resort day here costs nothing extra and will recharge everyone for the final days.", "tip_color": "#F5F5F5", "tip_border": "#424242", "sections": [{"title": "On-Site Activities", "items": [{"icon": "\ud83c\udfca", "name": "River Island Water Park", "desc": "On-site water park with pools, waterslides, a lazy river and a sandy beach on the 80-acre lake. Completely free for resort guests.", "tags": ["water", "family"]}, {"icon": "\u26f3", "name": "Arnold Palmer Signature Mini Golf", "desc": "36-hole mini golf course designed by Arnold Palmer. On-site, no booking needed. Fun for all ages.", "tags": ["family"]}, {"icon": "\ud83c\udfbe", "name": "Sports Courts", "desc": "Tennis, basketball, volleyball and a fitness centre all on site. Free for resort guests.", "tags": ["family"]}, {"icon": "\ud83d\udea4", "name": "Lake Watersports", "desc": "80-acre lake with rental pedal boats, kayaks and fishing. Ask at the activities desk.", "tags": ["water", "family"]}]}, {"title": "Evening Out (optional)", "items": [{"icon": "\ud83d\udc0a", "name": "Senor Frogs \u2013 I-Drive", "desc": "Fun, lively Mexican restaurant and entertainment venue on International Drive. Great margaritas and live music \u2013 book a table online.", "tags": ["food"]}, {"icon": "\u26f3", "name": "Pirates Cove Adventure Golf", "desc": "The best mini golf in Orlando \u2013 two themed 18-hole courses with bridges, waterfalls and caves. No booking needed, approx $15 per person.", "tags": ["family"]}, {"icon": "\ud83c\udfae", "name": "Dave and Busters \u2013 I-Drive", "desc": "Massive arcade and restaurant. Unlimited play passes available. Great for kids and adults alike.", "tags": ["family"]}]}]}}, "I-Drive / Shopping": {"cluster": "other", "parking": "$0 FREE", "tip": "ICON Park is the best free attraction on I-Drive \u2013 The Wheel (400ft observation wheel) offers panoramic views of all the Orlando parks on a clear day.", "slots": {"breakfast": "iHOP on International Drive", "morning": "International Drive \u2013 morning shopping", "lunch": "Shake Shack or Yard House (I-Drive)", "afternoon": "International Drive \u2013 afternoon", "dinner": "Dave and Busters (I-Drive)", "evening": "Dave and Busters \u2013 evening entertainment", "night": "Villa"}, "route": {"dest": "International Drive (I-Drive)", "addr": "International Drive, Orlando, FL 32819", "distance": "15 mi", "time": "20\u201328 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Take I-4 East toward Orlando", "Exit 75A or 74B for International Drive", "Park FREE at Premium Outlets or ICON Park garages", "I-Drive is a long road \u2013 Premium Outlets at south end, ICON Park in middle"], "note": "International Drive is a 10-mile entertainment strip. Free parking at most locations. Premium Outlets at one end, ICON Park in the middle.", "color": "#424242"}, "attr": {"tip": "ICON Park is the best free attraction on I-Drive \u2013 The Wheel (400ft) offers panoramic views of all the Orlando parks on a clear day.", "tip_color": "#F5F5F5", "tip_border": "#424242", "sections": [{"title": "ICON Park", "items": [{"icon": "\ud83c\udfa1", "name": "The Wheel", "desc": "400-foot observation wheel \u2013 on a clear day you can see Magic Kingdom, Epcot, Universal and SeaWorld all at once. Gondolas are air conditioned. Approx $35 per person.", "tags": ["family"]}, {"icon": "\ud83e\udd88", "name": "SEA LIFE Aquarium", "desc": "Impressive walk-through aquarium with sharks, rays and tropical fish. Good for 1.5-2 hours. Combo tickets available with The Wheel.", "tags": ["family", "animal"]}]}, {"title": "Shopping", "items": [{"icon": "\ud83d\udecd\ufe0f", "name": "Orlando International Premium Outlets", "desc": "170+ outlet stores including Nike, Coach, Michael Kors, Polo Ralph Lauren. South end of I-Drive. Open from 10am.", "tags": ["family"]}]}, {"title": "Dining and Entertainment", "items": [{"icon": "\ud83c\udfae", "name": "Dave and Busters", "desc": "Multi-level arcade and sports bar. Unlimited gameplay passes. Great for all ages.", "tags": ["family"]}]}]}}, "Discovery Cove": {"cluster": "seaworld", "parking": "$0 FREE (Discovery Cove)", "tip": "FIXED. All-inclusive includes dolphin swim, snorkel, Aviary, unlimited food and drinks and sunscreen. FREE parking always included.", "slots": {"breakfast": "Discovery Cove (all-inclusive breakfast on arrival)", "morning": "Discovery Cove \u2013 morning session", "lunch": "Discovery Cove \u2013 Laguna Grill (unlimited food and drinks included)", "afternoon": "Discovery Cove \u2013 afternoon session", "dinner": "Pizza at villa", "evening": "Villa \u2013 early night after an amazing day", "night": "Villa"}, "route": {"dest": "Discovery Cove", "addr": "6000 Discovery Cove Way, Orlando, FL 32821", "distance": "13 mi", "time": "18\u201325 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 for approx 2 miles", "Take I-4 East \u2013 Exit 71 (SeaWorld / Aquatica / Discovery Cove)", "Bear right onto Central Florida Pkwy", "Discovery Cove is PAST the SeaWorld entrance on the LEFT \u2013 look carefully for the sign", "FREE parking always included with your Discovery Cove booking"], "note": "Discovery Cove is just past SeaWorld on Central Florida Pkwy. Look for it on the left after passing the SeaWorld entrance. FREE parking always included in your all-inclusive booking.", "color": "#1565c0"}, "attr": {"tip": "Your dolphin swim time slot will be assigned on arrival \u2013 you have about 30 minutes in the water with the dolphins. The Grand Reef snorkelling is as good as real ocean snorkelling. Wetsuits are provided and the water is heated.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Signature Experiences", "items": [{"icon": "\ud83d\udc2c", "name": "Dolphin Swim", "desc": "30-minute in-water encounter with bottlenose dolphins \u2013 included in your all-inclusive booking. This is a genuine life highlight. Wetsuit provided, no experience needed.", "tags": ["animal", "family"]}, {"icon": "\ud83d\udc20", "name": "Grand Reef Snorkelling", "desc": "Snorkel through a massive 1.3-million-gallon reef with thousands of tropical fish, sharks and rays. Gear and wetsuit provided. Go multiple times \u2013 it never gets old.", "tags": ["animal", "family", "water"]}, {"icon": "\ud83e\udd9c", "name": "Explorer's Aviary", "desc": "Walk-through tropical aviary with over 250 exotic birds. Hand-feed them (food provided) \u2013 colourful parrots will land on your arms.", "tags": ["animal", "family"]}]}, {"title": "Relaxation", "items": [{"icon": "\ud83c\udfdd\ufe0f", "name": "Serenity Bay Beach", "desc": "Private white sand beach on a tropical lagoon. Sunloungers, hammocks and cocktails. The most peaceful place in all of Orlando.", "tags": ["water", "family"]}, {"icon": "\ud83c\udf0a", "name": "Wind-Away River", "desc": "Lazy river winding through lush tropical gardens \u2013 snorkel sections let you swim alongside tropical fish mid-river!", "tags": ["water", "family"]}]}, {"title": "All-Inclusive Dining", "items": [{"icon": "\ud83c\udf7d\ufe0f", "name": "Laguna Grill and Beach Club", "desc": "All-inclusive buffet dining throughout the day \u2013 included in your booking. Multiple hot and cold options, fresh seafood and desserts. Unlimited food and non-alcoholic drinks all day.", "tags": ["food"]}]}]}}};
+const TRIP = [{"id": 1, "date": "Sat 05 Sep", "fixed": true, "cluster": "travel", "parking": "$0", "main": "Arrival \u2013 VS73 Manchester to Orlando", "tip": "Collect hire car, activate SunPass, grocery run, check in Orange Lake Resort.", "slots": {"breakfast": "On plane", "morning": "VS73 departs Manchester 12:10", "lunch": "On plane", "afternoon": "VS73 arrives MCO approx 16:10 \u2013 collect hire car and SunPass", "dinner": "Olive Garden (en route to resort)", "evening": "Target/Walmart \u2013 grocery run", "night": "Check in Orange Lake Resort / settle in"}, "route": {"dest": "Orange Lake Resort from MCO", "addr": "8505 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34747", "distance": "24 mi from MCO", "time": "30\u201340 min", "toll_free": false, "toll_est": "approx $2-$3 SunPass (SR-528 Beachline)", "roads": ["SR-528 Beachline Expressway (approx $2 SunPass \u2013 fast route from MCO)"], "steps": ["Exit MCO airport onto SR-528 West (Beachline Expressway \u2013 toll, approx $2 SunPass)", "Continue west on SR-528 to I-4 junction", "Take I-4 West for 1 mile then exit US-192 West (Irlo Bronson Memorial Hwy)", "Orange Lake Resort is on the LEFT at 8505 W Irlo Bronson \u2013 about 15 min along US-192", "Tesco/Walmart and Olive Garden are 2 miles from the resort on US-192"], "note": "Activate your SunPass transponder at the hire car desk before leaving. SR-528 Beachline is the fastest route from MCO. SunPass auto-pays at every gantry.", "color": "#c62828"}, "attr": {"tip": "SR-528 Beachline from MCO is fastest to Orange Lake. SunPass handles the approx $2 toll automatically. Walmart and Olive Garden are 2 miles from the resort on US-192.", "tip_color": "#FFEBEE", "tip_border": "#C62828", "sections": [{"title": "On Arrival at MCO", "items": [{"icon": "\ud83d\udec3", "name": "Customs and Immigration", "desc": "Allow 45-90 minutes for US Customs and Immigration. Have your ESTA, passports and return flight details ready. Fingerprints and photo taken at the desk.", "tags": ["family"]}, {"icon": "\ud83d\ude97", "name": "Rental Car Center", "desc": "Take the free people mover (automated train) from the terminal to the Rental Car Center. Activate your SunPass transponder before leaving the rental desk.", "tags": ["family"]}]}, {"title": "Essential First Stops", "items": [{"icon": "\ud83d\uded2", "name": "Walmart or Target on US-192", "desc": "Grocery and supplies run on the way to the resort. Stock up on breakfast items, snacks, sunscreen and drinks for the villa. Saves a fortune versus resort or park prices.", "tags": ["family"]}, {"icon": "\ud83c\udf7d\ufe0f", "name": "Olive Garden (US-192, near resort)", "desc": "Reliable Italian chain, good value, open late. Perfect first night dinner \u2013 no need to cook after a long travel day. No reservations needed.", "tags": ["food"]}]}]}}, {"id": 2, "date": "Sun 06 Sep", "fixed": false, "cluster": "water", "parking": "$35 Disney (all parks)", "main": "Blizzard Beach", "tip": "Blizzard Beach on Sunday \u2013 arrive at 10am opening. Provisional: may swap to Typhoon Lagoon depending on Disney closure announcement.", "slots": {"breakfast": "Golden Corral (great value buffet \u2013 1.5 mi on US-192)", "morning": "Blizzard Beach \u2013 arrive at opening", "lunch": "Blizzard Beach \u2013 Lottawatta Lodge (main dining)", "afternoon": "Blizzard Beach \u2013 Melt-Away Bay wave pool and Cross Country Creek lazy river", "dinner": "**Top Golf I-Drive (book ahead \u2013 topgolf.com)", "evening": "**Top Golf \u2013 great evening entertainment", "night": "Villa"}, "route": {"dest": "Blizzard Beach", "addr": "1534 Blizzard Beach Dr, Orlando, FL 32836", "distance": "8 mi", "time": "12\u201318 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 (Irlo Bronson Hwy)", "Pass Animal Kingdom area \u2013 follow Disney signs", "Turn onto Blizzard Beach Dr / W Buena Vista Dr", "Blizzard Beach entrance on right \u2013 FREE parking"], "note": "Blizzard Beach is near Animal Kingdom \u2013 only 8 miles. No tolls. Same $35 Disney parking covers all 4 theme parks and both water parks on same day.", "color": "#1565C0"}, "attr": {"tip": "Arrive at 10am opening \u2013 Summit Plummet queues double by 11:30am. Afternoon storms (2\u20134pm) clear the park naturally.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udfbf", "name": "Summit Plummet", "desc": "One of the world's tallest free-fall slides \u2013 120ft drop at 60mph. Do this FIRST before the queue builds.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0a", "name": "Slush Gusher", "desc": "Twin-humped speed slide next to Summit Plummet. Slightly less intense but still exhilarating.", "tags": ["thrill"]}, {"icon": "\ud83c\udfc4", "name": "Teamboat Springs", "desc": "World's longest family white-water raft ride. Great for groups \u2013 everyone can ride together.", "tags": ["family"]}]}, {"title": "Relaxing and Family", "items": [{"icon": "\ud83c\udfd6\ufe0f", "name": "Melt-Away Bay Wave Pool", "desc": "Disney's largest wave pool. Relax on sandy beach or brave the 6-foot waves.", "tags": ["family", "water"]}, {"icon": "\ud83d\udef6", "name": "Cross Country Creek", "desc": "Lazy river encircling the whole park. Grab a tube and float the whole circuit \u2013 perfect mid-afternoon.", "tags": ["family", "water"]}, {"icon": "\u2744\ufe0f", "name": "Tike's Peak", "desc": "Dedicated kids splash area with mini slides and fountains. Perfect for little ones.", "tags": ["family"]}]}, {"title": "Dining", "items": [{"icon": "\ud83c\udf54", "name": "Lottawatta Lodge", "desc": "Main counter-service restaurant. Burgers, wraps, salads and kids meals. Order via My Disney Experience app to skip the queue.", "tags": ["food"]}, {"icon": "\ud83c\udf66", "name": "Arctic Expeditions", "desc": "Ice creams, frozen treats and snacks near the wave pool area.", "tags": ["food"]}]}]}}, {"id": 3, "date": "Mon 07 Sep", "fixed": true, "cluster": "seaworld", "parking": "$0 FREE (Discovery Cove)", "main": "Discovery Cove \u2013 FIXED", "tip": "FIXED. All-inclusive: dolphin swim, snorkel, unlimited food and drinks. Cannot change.", "slots": {"breakfast": "Discovery Cove (all-inclusive breakfast available on arrival)", "morning": "Discovery Cove \u2013 dolphin swim programme (timed slot)", "lunch": "Discovery Cove \u2013 Laguna Grill (unlimited food and drinks included!)", "afternoon": "Discovery Cove \u2013 Grand Reef snorkel, Explorer's Aviary and Wind-Away River", "dinner": "Pizza at villa (relax after a big day)", "evening": "Villa \u2013 early night after an amazing day", "night": "Villa"}, "route": {"dest": "Discovery Cove", "addr": "6000 Discovery Cove Way, Orlando, FL 32821", "distance": "13 mi", "time": "18\u201325 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 for approx 2 miles", "Take I-4 East \u2013 Exit 71 (SeaWorld / Aquatica / Discovery Cove)", "Bear right onto Central Florida Pkwy", "Discovery Cove is PAST the SeaWorld entrance on the LEFT \u2013 look carefully for the sign", "FREE parking always included with your Discovery Cove booking"], "note": "Discovery Cove is just past SeaWorld on Central Florida Pkwy. Look for it on the left after passing the SeaWorld entrance. FREE parking always included in your all-inclusive booking.", "color": "#1565c0"}, "attr": {"tip": "Your dolphin swim time slot will be assigned on arrival \u2013 you have about 30 minutes in the water with the dolphins. The Grand Reef snorkelling is as good as real ocean snorkelling. Wetsuits are provided and the water is heated.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Signature Experiences", "items": [{"icon": "\ud83d\udc2c", "name": "Dolphin Swim", "desc": "30-minute in-water encounter with bottlenose dolphins \u2013 included in your all-inclusive booking. This is a genuine life highlight. Wetsuit provided, no experience needed.", "tags": ["animal", "family"]}, {"icon": "\ud83d\udc20", "name": "Grand Reef Snorkelling", "desc": "Snorkel through a massive 1.3-million-gallon reef with thousands of tropical fish, sharks and rays. Gear and wetsuit provided. Go multiple times \u2013 it never gets old.", "tags": ["animal", "family", "water"]}, {"icon": "\ud83e\udd9c", "name": "Explorer's Aviary", "desc": "Walk-through tropical aviary with over 250 exotic birds. Hand-feed them (food provided) \u2013 colourful parrots will land on your arms.", "tags": ["animal", "family"]}]}, {"title": "Relaxation", "items": [{"icon": "\ud83c\udfdd\ufe0f", "name": "Serenity Bay Beach", "desc": "Private white sand beach on a tropical lagoon. Sunloungers, hammocks and cocktails. The most peaceful place in all of Orlando.", "tags": ["water", "family"]}, {"icon": "\ud83c\udf0a", "name": "Wind-Away River", "desc": "Lazy river winding through lush tropical gardens \u2013 snorkel sections let you swim alongside tropical fish mid-river!", "tags": ["water", "family"]}]}, {"title": "All-Inclusive Dining", "items": [{"icon": "\ud83c\udf7d\ufe0f", "name": "Laguna Grill and Beach Club", "desc": "All-inclusive buffet dining throughout the day \u2013 included in your booking. Multiple hot and cold options, fresh seafood and desserts. Unlimited food and non-alcoholic drinks all day.", "tags": ["food"]}]}]}}, {"id": 4, "date": "Tue 08 Sep", "fixed": true, "cluster": "disney", "parking": "$35 (Magic Kingdom)", "main": "Magic Kingdom + MNSSHP \u2013 FIXED", "tip": "FIXED. MNSSHP booked. MK daytime quieter on party days \u2013 arrive at rope drop!", "slots": {"breakfast": "Villa breakfast then head to MK early", "morning": "Magic Kingdom \u2013 arrive atrope drop Quieter daytime on party days", "lunch": "MK MNSSHP \u2013 in-park dining", "afternoon": "Magic Kingdom \u2013 afternoon rides with shorter queues", "dinner": "MK MNSSHP \u2013 Be Our Guest or in-park dining", "evening": "MNSSHP \u2013 Halloween Party begins (separate ticket)", "night": "MNSSHP \u2013 party until midnight"}, "route": {"dest": "Magic Kingdom (park at TTC)", "addr": "Transportation and Ticket Center, Walt Disney World, Orlando, FL 32830", "distance": "11 mi", "time": "15\u201322 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn right onto World Dr \u2013 follow blue Magic Kingdom Disney signs", "Park at Transportation and Ticket Center (TTC)", "Take FREE monorail (7 min) OR FREE ferry to Magic Kingdom entrance", "Allow 20 min for TTC to park gate connection"], "note": "On MNSSHP party nights MK closes to regular guests at 6pm. Arrive at rope drop (9am) for the quietest possible daytime. Your party wristband lets you enter from 4pm.", "color": "#e65100"}, "attr": {"tip": "On MNSSHP party nights, MK daytime crowds are significantly lighter than normal. Arrive at rope drop (9am) for shortest possible queues on the big rides.", "tip_color": "#FFF3E0", "tip_border": "#E65100", "sections": [{"title": "Daytime \u2013 use the quiet crowds!", "items": [{"icon": "\ud83c\udfa2", "name": "Seven Dwarfs Mine Train", "desc": "Do this FIRST at rope drop \u2013 queues are shorter than normal on MNSSHP days due to the party effect.", "tags": ["family", "thrill", "book"]}, {"icon": "\ud83d\ude80", "name": "Space Mountain", "desc": "Often walk-on in the morning on party days. Ride it early and again after dark during the party for a completely different experience.", "tags": ["thrill"]}, {"icon": "\ud83c\udfd4\ufe0f", "name": "Big Thunder Mountain", "desc": "Shorter queues on party days. Great family thrill and newly refreshed in 2026.", "tags": ["thrill", "family"]}]}, {"title": "MNSSHP Party (from 7pm)", "items": [{"icon": "\ud83c\udf83", "name": "Mickey's Boo To You Halloween Parade", "desc": "Spectacular Halloween parade with the Headless Horseman leading the way. Runs twice during the party \u2013 catch the second running for a better spot.", "tags": ["show", "family"]}, {"icon": "\u2728", "name": "Halloween Wishes Fireworks", "desc": "Special Halloween-themed fireworks show set to classic Disney villain music \u2013 runs once during the party. Find your spot early.", "tags": ["show", "family"]}, {"icon": "\ud83c\udf6c", "name": "Trick or Treating", "desc": "Multiple trick-or-treat trails throughout the park with Disney characters handing out full-size candy bars. Unlimited refills \u2013 bring a bag!", "tags": ["family"]}, {"icon": "\ud83e\udddb", "name": "Hocus Pocus Villain Spectacular", "desc": "Live show on Main Street USA Stage starring the Sanderson Sisters from Hocus Pocus. Check party schedule for times.", "tags": ["show", "family"]}]}]}}, {"id": 5, "date": "Wed 09 Sep", "fixed": false, "cluster": "seaworld", "parking": "$0 FREE (SeaWorld)", "main": "SeaWorld Orlando", "tip": "Wed is SeaWorld's 2nd quietest day. Aquatica directly across the street.", "slots": {"breakfast": "McDonalds drive-through (US-192 / I-Drive)", "morning": "SeaWorld Orlando \u2013 arrive at opening, Ice Breaker coaster first", "lunch": "**All Day Dining SeaWorld (buy in advance online)", "afternoon": "SeaWorld \u2013 Mako, Manta and animal shows", "dinner": "Cici's Pizza (I-Drive \u2013 great value)", "evening": "Winter Summerland Mini Golf (Disney area, 10 min)", "night": "Villa"}, "route": {"dest": "SeaWorld Orlando", "addr": "7007 Sea Harbor Dr, Orlando, FL 32821", "distance": "13 mi", "time": "18\u201325 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads needed", "roads": [], "steps": ["Head west on US-192 for approx 2 miles", "Take I-4 East \u2013 Exit 71 (SeaWorld / Aquatica)", "Bear right onto Central Florida Pkwy", "SeaWorld entrance on right. Aquatica directly across street. FREE parking."], "note": "No toll roads needed. Aquatica is directly opposite SeaWorld in the same free car park.", "color": "#1565c0"}, "attr": {"tip": "Ice Breaker and Mako have the longest queues \u2013 ride both within the first 90 minutes. The dolphin feeding experience is free and happens throughout the day at Dolphin Nursery.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Thrill Rides", "items": [{"icon": "\ud83c\udfa2", "name": "Ice Breaker", "desc": "4 launches including one backwards \u2013 the park's newest coaster and most popular. Join the queue as soon as the park opens.", "tags": ["thrill"]}, {"icon": "\ud83e\udd88", "name": "Mako", "desc": "Florida's tallest, fastest, longest hypercoaster. Smooth, relentless speed. Front row for the best experience.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0a", "name": "Manta", "desc": "Flying coaster where you're face-down, suspended like a manta ray. Unique sensation \u2013 great queue-line aquarium too.", "tags": ["thrill"]}]}, {"title": "Animal Experiences", "items": [{"icon": "\ud83d\udc2c", "name": "Dolphin Nursery", "desc": "Watch dolphins up close from a poolside viewing area. Free dolphin feeding experiences run throughout the day \u2013 ask a cast member for times.", "tags": ["animal", "family"]}, {"icon": "\ud83e\uddad", "name": "Pacific Point Preserve", "desc": "Rocky beach habitat with California sea lions and harbour seals. Feeding available for purchase.", "tags": ["animal", "family"]}, {"icon": "\ud83d\udc27", "name": "Antarctica Empire of the Penguin", "desc": "Interactive dark ride followed by a penguin habitat with real penguins. Great for kids.", "tags": ["family", "animal"]}]}, {"title": "Shows", "items": [{"icon": "\ud83c\udfad", "name": "Orca Encounter", "desc": "Educational orca presentation with up-close views. Check daily schedule.", "tags": ["show", "animal"]}, {"icon": "\ud83c\udfaa", "name": "Pets Ahoy", "desc": "Hilarious show starring rescued cats, dogs, pigs and birds performing tricks. Perfect for families.", "tags": ["show", "family"]}]}]}}, {"id": 6, "date": "Thu 10 Sep", "fixed": false, "cluster": "universal", "parking": "$30 Universal", "main": "Epic Universe", "tip": "Thu = best day for Epic Universe. Full day needed. Virtual Lines via app from opening.", "slots": {"breakfast": "Villa / quick McDonalds on US-192", "morning": "Epic Universe \u2013 morning session", "lunch": "Epic Universe dining (pre-book via Universal app)", "afternoon": "Epic Universe \u2013 Super Nintendo World / Ministry of Magic / How to Train Your Dragon", "dinner": "Epic Universe \u2013 evening shows and atmosphere", "evening": "Epic Universe / Universal CityWalk", "night": "Villa"}, "route": {"dest": "Epic Universe", "addr": "14980 Universal Blvd, Orlando, FL 32819", "distance": "18 mi", "time": "25\u201335 min", "toll_free": false, "toll_est": "$2-$4 SunPass (SR-417 GreeneWay)", "roads": ["SR-417 GreeneWay (approx $1-$2 SunPass, open road tolling)"], "steps": ["Head west on US-192", "Take I-4 East toward Orlando", "Exit 74A \u2013 Universal Blvd South (Epic Universe specific \u2013 do NOT use Exit 75A for main Universal)", "Follow Epic Universe parking signs", "$30/day parking covers Epic Universe AND Universal Studios FL / Islands of Adventure"], "note": "Epic Universe is on a SEPARATE campus from the main Universal parks. Use Exit 74A specifically. $30 parking covers both Universal campuses on same day.", "color": "#6a1b9a"}, "attr": {"tip": "Use the Universal app Virtual Line system from the MOMENT the park opens \u2013 Mario Kart and Battle at the Ministry fill up within 15 minutes of opening. Have the app ready before you walk through the gate.", "tip_color": "#F3E5F5", "tip_border": "#6A1B9A", "sections": [{"title": "Super Nintendo World", "items": [{"icon": "\ud83c\udfce\ufe0f", "name": "Mario Kart: Bowser's Challenge", "desc": "AR Mario Kart ride using mixed reality headsets to race through classic game levels. The park's most popular attraction \u2013 Virtual Line fills within 15 min of opening!", "tags": ["family", "book"]}, {"icon": "\ud83c\udf44", "name": "Yoshi's Adventure", "desc": "Family ride through Yoshi's island collecting fruits. Great for younger children.", "tags": ["family"]}]}, {"title": "Ministry of Magic", "items": [{"icon": "\u26a1", "name": "Battle at the Ministry of Magic", "desc": "Revolutionary screen-based dark ride set in the Harry Potter wizarding world. The most technologically advanced theme park ride in existence. Virtual Line essential.", "tags": ["family", "book"]}]}, {"title": "How to Train Your Dragon", "items": [{"icon": "\ud83d\udc09", "name": "Hiccup's Wing Gliders", "desc": "Soaring flight coaster over the Isle of Berk with stunning views. Smooth family coaster.", "tags": ["family"]}, {"icon": "\ud83d\udd25", "name": "Dragon Racer's Rally", "desc": "High-speed dragon coaster racing through the cliffs and sea stacks of Berk. Excellent family thrill.", "tags": ["thrill", "family"]}]}, {"title": "Dark Universe and Celestial Park", "items": [{"icon": "\ud83e\udddf", "name": "Monsters Unchained", "desc": "Immersive dark ride through the Universal Monsters universe. Atmospheric and genuinely intense.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0c", "name": "Starfall Racers", "desc": "Dueling coaster above the park's central lake. The park's headline thrill ride \u2013 launched and inverted.", "tags": ["thrill"]}]}]}}, {"id": 7, "date": "Fri 11 Sep", "fixed": false, "cluster": "disney", "parking": "$35 Disney (all parks)", "main": "Epcot \u2013 Food and Wine Festival", "tip": "Food and Wine Festival Sept-Nov. Fri quieter than weekend. ONE Disney parking fee.", "slots": {"breakfast": "**Biergarten Restaurant Epcot (book ADR on My Disney Experience app now!)", "morning": "Epcot \u2013 Future World / World Discovery", "lunch": "**Biergarten Restaurant Epcot \u2013 German lunch", "afternoon": "Epcot \u2013 World Showcase Food and Wine Festival booths", "dinner": "**Biergarten Restaurant \u2013 evening seating", "evening": "Epcot \u2013 World Showcase evening entertainment", "night": "Villa"}, "route": {"dest": "Epcot", "addr": "200 Epcot Center Dr, Orlando, FL 32830", "distance": "9 mi", "time": "12\u201318 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 toward Disney", "Turn right onto Epcot Center Dr (well signposted from US-192)", "Follow Disney parking signs to Epcot parking plaza", "$35 one-time fee covers ALL Disney parks all day \u2013 keep your receipt"], "note": "Closest Disney theme park to Orange Lake Resort after Animal Kingdom \u2013 only 9 miles. No toll roads needed. ONE $35 daily fee covers MK, Epcot, Hollywood Studios, Animal Kingdom, Typhoon Lagoon and Blizzard Beach.", "color": "#2e7d32"}, "attr": {"tip": "The Food and Wine Festival booths open at 11am. The most popular booths (France, Japan, Ireland) get queues by noon \u2013 try them at opening or after 4pm.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Food and Wine Festival Highlights", "items": [{"icon": "\ud83c\udf7a", "name": "Germany Booth", "desc": "Schnitzel, bratwurst, apple strudel and German beers. One of the most popular booths \u2013 visit at 11am opening.", "tags": ["food"]}, {"icon": "\ud83e\udd50", "name": "France Booth", "desc": "Macarons, crepes, escargot and French wine. Authentically prepared. Queue moves quickly.", "tags": ["food"]}, {"icon": "\ud83c\udf63", "name": "Japan Booth", "desc": "Pork gyoza, teriyaki chicken and Japanese whisky. The teriyaki skewer is legendary.", "tags": ["food"]}, {"icon": "\ud83e\udd69", "name": "Ireland Booth", "desc": "Irish stew, cheese and Guinness flights. The seared scallop is excellent.", "tags": ["food"]}]}, {"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udf0d", "name": "Soarin Across America", "desc": "Hang-gliding flight simulation over stunning American landscapes. Lightning Lane recommended.", "tags": ["family", "book"]}, {"icon": "\ud83d\udc20", "name": "The Seas with Nemo and Friends", "desc": "Gentle dark ride through the coral reef \u2013 the actual aquarium throughout the ride is one of Disney's best.", "tags": ["family"]}, {"icon": "\ud83d\ude80", "name": "Guardians of the Galaxy Cosmic Rewind", "desc": "World's first reverse-launch rollercoaster with a 360-degree rotating ride vehicle. Virtual Queue or Lightning Lane \u2013 books out immediately.", "tags": ["thrill", "book"]}]}, {"title": "World Showcase", "items": [{"icon": "\ud83c\udf10", "name": "World Showcase Pavilions", "desc": "11 countries around the lagoon. Each has authentic food, merchandise, entertainment and cultural experiences. UK pavilion has a great pub!", "tags": ["family"]}, {"icon": "\u2728", "name": "Evening Spectacular", "desc": "Nightly spectacular on the World Showcase lagoon. Check the app for tonight's show time.", "tags": ["show"]}]}]}}, {"id": 8, "date": "Sat 12 Sep", "fixed": false, "cluster": "water", "parking": "$35 Disney (all parks)", "main": "Typhoon Lagoon", "tip": "Accept Sat crowds. Water parks good \u2013 afternoon storms thin crowds naturally.", "slots": {"breakfast": "Golden Corral (great value buffet)", "morning": "Typhoon Lagoon \u2013 arrive early, Crush n Gusher first", "lunch": "Typhoon Lagoon \u2013 Leaning Palms restaurant", "afternoon": "Typhoon Lagoon \u2013 Shark Reef snorkelling and wave pool", "dinner": "**Top Golf I-Drive (book ahead)", "evening": "**Top Golf", "night": "Villa"}, "route": {"dest": "Typhoon Lagoon", "addr": "1145 E Buena Vista Dr, Lake Buena Vista, FL 32830", "distance": "10 mi", "time": "14\u201320 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn onto Buena Vista Dr toward Disney Springs area", "Follow Disney signs to Typhoon Lagoon", "FREE standard parking"], "note": "Typhoon Lagoon is next to Disney Springs. No tolls. Same $35 Disney fee covers everything.", "color": "#f57f17"}, "attr": {"tip": "Crush n Gusher always has the longest queue \u2013 ride it first thing. Shark Reef snorkelling is unmissable and free with admission.", "tip_color": "#FFF9E0", "tip_border": "#f57f17", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udf00", "name": "Crush n Gusher", "desc": "The park's headline coaster-style water ride with three different tube slides. Longest queues \u2013 go first!", "tags": ["thrill", "book"]}, {"icon": "\ud83c\udfc4", "name": "Humunga Kowabunga", "desc": "Three near-vertical free-fall body slides from Mount Mayday. Fastest ride in the park.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0a", "name": "Miss Adventure Falls", "desc": "Family raft adventure through tropical scenes and waterfalls. Great for all ages.", "tags": ["family"]}]}, {"title": "Unique Experiences", "items": [{"icon": "\ud83e\udd88", "name": "Shark Reef Snorkelling", "desc": "Snorkel among real tropical fish and small sharks in a saltwater habitat. FREE with park admission. Gear provided. Unmissable!", "tags": ["animal", "family"]}, {"icon": "\ud83c\udf0a", "name": "Typhoon Lagoon Surf Pool", "desc": "One of the world's largest wave pools generating 6-foot waves. Iconic centrepiece of the park.", "tags": ["family", "water"]}, {"icon": "\ud83d\udef6", "name": "Castaway Creek", "desc": "Lazy river circuit around the park. 20-minute float through grottos and rain curtains.", "tags": ["family", "water"]}]}, {"title": "Dining", "items": [{"icon": "\ud83c\udf55", "name": "Leaning Palms", "desc": "Main dining area \u2013 pizza, hot dogs, burgers and sandwiches. Mobile order available via My Disney Experience.", "tags": ["food"]}, {"icon": "\ud83e\udd64", "name": "Let's Go Slurpin", "desc": "Swim-up bar in the wave pool area. Cocktails, mocktails and snacks.", "tags": ["food"]}]}]}}, {"id": 9, "date": "Sun 13 Sep", "fixed": false, "cluster": "seaworld", "parking": "$0 FREE (SeaWorld + free BG shuttle)", "main": "Busch Gardens Tampa", "tip": "MON is quietest BG day but Sunday works well too with free SeaWorld shuttle. Reserve: 800-221-1339.", "slots": {"breakfast": "**All Day Dining Busch Gardens (pre-purchase at BuschGardens.com)", "morning": "Park at SeaWorld FREE then take free shuttle to Busch Gardens Tampa", "lunch": "**All Day Dining Busch Gardens \u2013 Zambia Smokehouse or Pantopia", "afternoon": "Busch Gardens \u2013 Cheetah Hunt, Montu and Safari", "dinner": "**All Day Dining Busch Gardens", "evening": "Return shuttle from BG Tampa to SeaWorld car park", "night": "Villa"}, "route": {"dest": "Park at SeaWorld then FREE shuttle to Busch Gardens Tampa", "addr": "7007 Sea Harbor Dr, Orlando, FL 32821", "distance": "13 mi to SeaWorld + 75 mi shuttle to BG", "time": "20 min drive + 75-90 min shuttle", "toll_free": false, "toll_est": "$0-$3 SunPass (I-4 West Express optional)", "roads": ["I-4 West Express lanes (optional, SunPass auto)"], "steps": ["Drive to SeaWorld Orlando \u2013 same FREE parking as SeaWorld days", "Board the FREE daily shuttle to Busch Gardens Tampa at SeaWorld car park", "Shuttle runs via I-4 West taking 75-90 min each way", "Return shuttle departs Busch Gardens early evening", "MUST reserve: call 800-221-1339 or ask at SeaWorld guest services"], "note": "You do NOT drive to Busch Gardens. Park at SeaWorld (FREE) and take the shuttle. Busch Gardens is 75 miles from Orlando so plan for a full day.", "color": "#1565c0"}, "attr": {"tip": "Monday is the quietest day of the week at Busch Gardens \u2013 you will notice dramatically shorter queues. Cheetah Hunt and Montu both hit 45+ min waits on weekends but often walk-on on Mondays.", "tip_color": "#E3F2FD", "tip_border": "#1565C0", "sections": [{"title": "Headline Coasters", "items": [{"icon": "\ud83d\udc06", "name": "Cheetah Hunt", "desc": "Launched coaster through the savannah \u2013 three launches, 65mph and a Zero-G roll. The park's most popular ride. Do it first!", "tags": ["thrill"]}, {"icon": "\ud83e\udd85", "name": "Montu", "desc": "One of the world's best inverted coasters. 7 inversions and relentlessly smooth. Front row is exceptional.", "tags": ["thrill"]}, {"icon": "\ud83d\udc0a", "name": "Tigris", "desc": "Triple-launch coaster with a 150ft top-hat element. Short but supremely intense.", "tags": ["thrill"]}, {"icon": "\ud83c\udf0b", "name": "SheiKra", "desc": "90-degree vertical drop coaster \u2013 you hang face-down at the top for 3 seconds before the drop. Iconic.", "tags": ["thrill"]}]}, {"title": "Animal Experiences", "items": [{"icon": "\ud83e\udd81", "name": "Serengeti Plain Safari", "desc": "Tram or truck safari through a real African savannah with giraffes, rhinos, zebras and hippos roaming free. Book at the park gate!", "tags": ["animal", "family", "book"]}, {"icon": "\ud83d\udc18", "name": "Cheetah Run", "desc": "See real cheetahs up close in a natural habitat alongside Cheetah Hunt coaster. Free with park admission.", "tags": ["animal", "family"]}, {"icon": "\ud83e\udd92", "name": "Edge of Africa", "desc": "Walkthrough animal habitat with lions, meerkats, hippos and African wildlife. One of the best zoo experiences in Florida.", "tags": ["animal", "family"]}]}, {"title": "Family Rides", "items": [{"icon": "\ud83c\udf00", "name": "Kumba", "desc": "Classic roaring coaster \u2013 7 inversions. A genuine icon of Florida theme park history.", "tags": ["thrill"]}, {"icon": "\ud83d\udea2", "name": "Stanley Falls Flume", "desc": "Log flume ride with a big splash finale. Great way to cool down.", "tags": ["family", "water"]}]}]}}, {"id": 10, "date": "Mon 14 Sep", "fixed": false, "cluster": "disney", "parking": "$35 Disney (all parks)", "main": "Hollywood Studios", "tip": "Monday quieter than weekend at Hollywood Studios. Book Sci-Fi Dine ADR 60 days ahead!", "slots": {"breakfast": "Bob Evans (US-192, 3 mi away)", "morning": "Hollywood Studios \u2013 arrive at rope drop", "lunch": "Hollywood Studios \u2013 Docking Bay 7 (Galaxy's Edge)", "afternoon": "Hollywood Studios \u2013 Star Wars Galaxy's Edge and Tower of Terror", "dinner": "**Sci-Fi Dine In Theater (book ADR 60 days ahead on My Disney Experience!)", "evening": "Hollywood Studios \u2013 Fantasmic! show (check times)", "night": "Hollywood Studios \u2013 Fantasmic!"}, "route": {"dest": "Hollywood Studios", "addr": "351 S Studio Dr, Lake Buena Vista, FL 32830", "distance": "10 mi", "time": "14\u201320 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn right onto World Dr / Osceola Pkwy (well signposted)", "Follow Disney signs to Hollywood Studios parking", "$35 covers ALL Disney parks \u2013 Epcot and HS are 4 miles apart, easy to park hop"], "note": "Epcot and Hollywood Studios are only 4 miles apart and linked by a walkable path and Disney Skyliner. Great pair for a Park Hopper day (same $35 parking).", "color": "#2e7d32"}, "attr": {"tip": "Rise of the Resistance Lightning Lane sells out every single day \u2013 buy via My Disney Experience before you even leave the villa in the morning.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\u2b50", "name": "Star Wars Rise of the Resistance", "desc": "The most immersive theme park experience Disney has ever created. Multiple ride systems in one. GET LIGHTNING LANE BEFORE YOU ARRIVE.", "tags": ["thrill", "family", "book"]}, {"icon": "\ud83d\udc15", "name": "Slinky Dog Dash", "desc": "Launched family coaster through Andy's backyard. Great for all ages. Queues consistently 60-90 min \u2013 ride at opening.", "tags": ["family", "book"]}, {"icon": "\ud83d\uddfc", "name": "Tower of Terror", "desc": "Classic drop tower ride through a haunted hotel. Perfectly themed and unpredictable drop sequence. Do not miss it.", "tags": ["thrill"]}]}, {"title": "Star Wars Galaxy's Edge", "items": [{"icon": "\ud83d\ude80", "name": "Millennium Falcon Smugglers Run", "desc": "Fly the Millennium Falcon \u2013 you're the pilot. Much shorter queue than Rise of the Resistance and endlessly replayable.", "tags": ["family", "thrill"]}, {"icon": "\ud83c\udf7a", "name": "Oga's Cantina", "desc": "Real Star Wars bar \u2013 reservations required! Unique cocktails and non-alcoholic options. Book via My Disney Experience 60 days ahead.", "tags": ["food", "book"]}]}, {"title": "Shows", "items": [{"icon": "\ud83d\udd25", "name": "Fantasmic!", "desc": "Hollywood Hills Amphitheatre night show \u2013 water screens, fireworks, and Disney characters battling Maleficent. One of Disney's best shows. Check times on the app.", "tags": ["show"]}, {"icon": "\ud83c\udfac", "name": "Indiana Jones Epic Stunt Spectacular", "desc": "Live-action stunt show recreating classic Indy movie scenes. Audience volunteers included!", "tags": ["show", "family"]}]}]}}, {"id": 11, "date": "Tue 15 Sep", "fixed": false, "cluster": "other", "parking": "$0 (on-site)", "main": "Orange Lake Resort (rest day)", "tip": "Mid-trip rest day. Pools, lazy river, mini golf, tennis, sports courts.", "slots": {"breakfast": "Orange Lake Resort \u2013 leisurely villa breakfast", "morning": "Orange Lake pools / lazy river", "lunch": "Orange Lake Resort \u2013 on-site dining", "afternoon": "Orange Lake Resort \u2013 pool, Arnold Palmer mini golf or tennis", "dinner": "**Senor Frogs (I-Drive, 15 mi \u2013 book table)", "evening": "Pirates Cove Mini Golf (I-Drive, 14 mi \u2013 no booking needed)", "night": "Villa"}, "route": {"dest": "Staying on-site today!", "addr": "8505 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34747", "distance": "0 mi", "time": "No driving today!", "toll_free": true, "toll_est": "$0 \u2013 rest day, stay on-site", "roads": [], "steps": ["No driving needed today!", "Orange Lake Resort: 4 pools, lazy river, waterslides, 80-acre lake with water sports", "Arnold Palmer designed 18-hole mini golf on site", "Tennis, volleyball, basketball courts on site", "Optional evening: Senor Frogs or Pirates Cove on I-Drive (approx 15 mi, 20 min via US-192 E then I-4)"], "note": "Rest and recharge day! Orange Lake has everything you need on-site. If heading to I-Drive in the evening, US-192 East to I-4 North is toll-free.", "color": "#424242"}, "attr": {"tip": "Do not underestimate the resort \u2013 it has 4 pools, waterslides, a lazy river, an 80-acre lake, tennis, golf and mini golf. A genuine resort day here costs nothing extra and will recharge everyone for the final days.", "tip_color": "#F5F5F5", "tip_border": "#424242", "sections": [{"title": "On-Site Activities", "items": [{"icon": "\ud83c\udfca", "name": "River Island Water Park", "desc": "On-site water park with pools, waterslides, a lazy river and a sandy beach on the 80-acre lake. Completely free for resort guests.", "tags": ["water", "family"]}, {"icon": "\u26f3", "name": "Arnold Palmer Signature Mini Golf", "desc": "36-hole mini golf course designed by Arnold Palmer. On-site, no booking needed. Fun for all ages.", "tags": ["family"]}, {"icon": "\ud83c\udfbe", "name": "Sports Courts", "desc": "Tennis, basketball, volleyball and a fitness centre all on site. Free for resort guests.", "tags": ["family"]}, {"icon": "\ud83d\udea4", "name": "Lake Watersports", "desc": "80-acre lake with rental pedal boats, kayaks and fishing. Ask at the activities desk.", "tags": ["water", "family"]}]}, {"title": "Evening Out (optional)", "items": [{"icon": "\ud83d\udc0a", "name": "Senor Frogs \u2013 I-Drive", "desc": "Fun, lively Mexican restaurant and entertainment venue on International Drive. Great margaritas and live music \u2013 book a table online.", "tags": ["food"]}, {"icon": "\u26f3", "name": "Pirates Cove Adventure Golf", "desc": "The best mini golf in Orlando \u2013 two themed 18-hole courses with bridges, waterfalls and caves. No booking needed, approx $15 per person.", "tags": ["family"]}, {"icon": "\ud83c\udfae", "name": "Dave and Busters \u2013 I-Drive", "desc": "Massive arcade and restaurant. Unlimited play passes available. Great for kids and adults alike.", "tags": ["family"]}]}]}}, {"id": 12, "date": "Wed 16 Sep", "fixed": false, "cluster": "disney", "parking": "$35 Disney (all parks)", "main": "Animal Kingdom", "tip": "Wed = Disney's quietest day. AK closes approx 8pm \u2013 arrive early! Kilimanjaro Safari first.", "slots": {"breakfast": "iHOP (I-Drive, 14 mi) or Cracker Barrel (US-192, 2 mi)", "morning": "Animal Kingdom \u2013 morning session", "lunch": "Animal Kingdom \u2013 Flame Tree BBQ (outdoor, great atmosphere)", "afternoon": "Animal Kingdom \u2013 Flight of Passage, Expedition Everest and Gorilla Falls", "dinner": "Cheddars Scratch Kitchen (US-192, 3 mi, great value)", "evening": "Villa (AK closes around 8pm \u2013 leave by 7:45pm)", "night": "Villa"}, "route": {"dest": "Animal Kingdom", "addr": "2901 Osceola Pkwy, Orlando, FL 32830", "distance": "6 mi", "time": "10\u201314 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192 for approx 2 miles", "Turn right onto Osceola Pkwy (free road, not tolled despite ramp signage)", "Follow Disney signs \u2013 Animal Kingdom clearly signposted", "Closest major Disney park to Orange Lake Resort!"], "note": "Animal Kingdom is the closest Disney park to your resort \u2013 only 6 miles, about 10 minutes. Osceola Pkwy is a free road. AK closes around 8pm so plan your day accordingly.", "color": "#2e7d32"}, "attr": {"tip": "Book Kilimanjaro Safari Lightning Lane the moment you enter the park \u2013 morning safaris offer the best wildlife activity as animals are most active in cooler temperatures.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Must-Do Experiences", "items": [{"icon": "\ud83e\udd92", "name": "Kilimanjaro Safari", "desc": "44-minute open-vehicle safari through a real African savannah with free-roaming lions, elephants, giraffes, hippos and rhinos. Book Lightning Lane immediately on arrival \u2013 the BEST thing in Animal Kingdom.", "tags": ["animal", "family", "book"]}, {"icon": "\ud83d\udcab", "name": "Avatar Flight of Passage", "desc": "Soaring banshee flight over Pandora \u2013 the most breathtaking ride experience at Walt Disney World. Lightning Lane sells out every day \u2013 buy before you arrive.", "tags": ["thrill", "book"]}, {"icon": "\ud83c\udf33", "name": "Na'vi River Journey", "desc": "Tranquil boat ride through the bioluminescent jungle of Pandora. Beautifully designed.", "tags": ["family"]}]}, {"title": "Animals and Nature", "items": [{"icon": "\ud83e\udd8d", "name": "Gorilla Falls Exploration Trail", "desc": "Self-guided walk through habitats with western lowland gorillas, hippos, naked mole rats and African birds. Free, no queue, absolutely unmissable.", "tags": ["animal", "family"]}, {"icon": "\ud83e\udd81", "name": "UP! A Great Bird Adventure", "desc": "Live bird show with real exotic birds performing alongside the UP characters. Check times on the app.", "tags": ["show", "animal", "family"]}, {"icon": "\ud83c\udfad", "name": "Festival of the Lion King", "desc": "Broadway-quality stage show with acrobatics, fire spinning and audience participation. One of Disney's best live shows.", "tags": ["show", "family"]}]}, {"title": "Thrill Rides", "items": [{"icon": "\ud83c\udfd4\ufe0f", "name": "Expedition Everest", "desc": "The park's headline coaster \u2013 races backwards in the dark chased by the Yeti. Smooth and thrilling.", "tags": ["thrill"]}, {"icon": "\ud83c\udf3f", "name": "Kali River Rapids", "desc": "White-water raft ride \u2013 YOU WILL GET SOAKED. Save for hottest part of the afternoon.", "tags": ["family", "water"]}]}]}}, {"id": 13, "date": "Thu 17 Sep", "fixed": false, "cluster": "disney", "parking": "$35 Disney (all parks)", "main": "Magic Kingdom", "tip": "Thursday good for Magic Kingdom \u2013 avoid Monday! Stay for Happily Ever After fireworks approx 9:20pm!", "slots": {"breakfast": "Golden Corral (US-192, great value buffet)", "morning": "Magic Kingdom \u2013 morning session", "lunch": "Magic Kingdom \u2013 Columbia Harbour House or Pecos Bill Cafe", "afternoon": "Magic Kingdom \u2013 afternoon session", "dinner": "Magic Kingdom \u2013 Casey's Corner or stay in park for fireworks", "evening": "Happily Ever After fireworks around 9:20pm!", "night": "Dave and Busters (I-Drive, 15 mi \u2013 great late night option)"}, "route": {"dest": "Magic Kingdom (park at TTC \u2013 Transportation and Ticket Center)", "addr": "Transportation and Ticket Center, Walt Disney World, Orlando, FL 32830", "distance": "11 mi", "time": "15\u201322 min", "toll_free": true, "toll_est": "$0 \u2013 no toll roads", "roads": [], "steps": ["Head west on US-192", "Turn right onto World Dr \u2013 follow blue Magic Kingdom Disney signs", "Park at Transportation and Ticket Center (TTC) \u2013 NOT at the park gate", "Take FREE monorail (7 min) OR FREE ferry boat (10 min) to Magic Kingdom entrance", "Allow an extra 15-20 min for this connection"], "note": "Magic Kingdom has no direct parking \u2013 you park at the TTC and connect via monorail or ferry. Allow extra time. The ferry is a lovely experience on a clear Florida morning!", "color": "#2e7d32"}, "attr": {"tip": "The Magic Kingdom is the most-visited theme park on Earth. Arrive at rope drop (9am) for 1-2 hours of near-empty rides. Space Mountain, Big Thunder Mountain and Seven Dwarfs Mine Train all hit 60+ min queues by 10:30am.", "tip_color": "#E8F5E9", "tip_border": "#2E7D32", "sections": [{"title": "Must-Do Rides", "items": [{"icon": "\ud83c\udfa2", "name": "Seven Dwarfs Mine Train", "desc": "The park's most popular ride \u2013 gentle but thrilling family coaster through the diamond mine. Lightning Lane sells out first \u2013 buy as soon as the park opens.", "tags": ["family", "thrill", "book"]}, {"icon": "\ud83d\ude80", "name": "Space Mountain", "desc": "Classic indoor dark coaster in near-total darkness. The original and still excellent.", "tags": ["thrill"]}, {"icon": "\u26cf\ufe0f", "name": "Big Thunder Mountain Railroad", "desc": "Excellent mine train coaster \u2013 often a shorter queue than Seven Dwarfs.", "tags": ["thrill", "family"]}]}, {"title": "Classic Experiences", "items": [{"icon": "\ud83c\udff4\u200d\u2620\ufe0f", "name": "Pirates of the Caribbean", "desc": "Iconic boat ride through a spectacular pirate raid. Never misses. Queue rarely exceeds 20 min.", "tags": ["family"]}, {"icon": "\ud83d\udc7b", "name": "Haunted Mansion", "desc": "Delightfully spooky classic dark ride with 999 happy haunts. Must-do.", "tags": ["family"]}]}, {"title": "Shows and Entertainment", "items": [{"icon": "\u2728", "name": "Happily Ever After Fireworks", "desc": "The best fireworks show in the world. 18-minute spectacular with projection mapping on Cinderella Castle plus pyrotechnics. Starts around 9:20pm. Find a spot on Main Street by 8:45pm.", "tags": ["show", "family"]}, {"icon": "\ud83c\udfba", "name": "Main Street Electrical Parade", "desc": "Classic night-time parade with illuminated floats. Check the app for tonight's showtimes.", "tags": ["show", "family"]}]}]}}, {"id": 14, "date": "Fri 18 Sep", "fixed": true, "cluster": "travel", "parking": "$0", "main": "Departure \u2013 VS74 MCO to Manchester 20:30", "tip": "Arrive MCO by 17:30 (3hrs before). Return hire car before check-in.", "slots": {"breakfast": "Villa \u2013 final Florida breakfast", "morning": "Disney Springs (free) / Orange Lake pool", "lunch": "Quick lunch / pack up", "afternoon": "Return hire car \u2013 arrive MCO by 17:30", "dinner": "Airport / on plane", "evening": "VS74 departs MCO 20:30", "night": "VS74 overnight to Manchester"}, "route": {"dest": "Orlando International Airport (MCO)", "addr": "1 Jeff Fuqua Blvd, Orlando, FL 32827", "distance": "24 mi from resort", "time": "30\u201340 min", "toll_free": false, "toll_est": "approx $2-$3 SunPass (SR-528 Beachline)", "roads": ["SR-528 Beachline Expressway East (approx $2 SunPass)"], "steps": ["Head east on US-192 (Irlo Bronson Hwy) from Orange Lake", "Take SR-528 Beachline East toward airport \u2013 toll, SunPass auto", "Follow MCO / Airport signs to Rental Car Center (RCC)", "RCC is connected to Terminal B/C by automated people mover (APM) \u2013 5 min ride", "Leave resort by 16:30 at the latest for a 20:30 flight"], "note": "Leave Orange Lake Resort no later than 16:30. Return hire car at the Rental Car Center FIRST \u2013 it is connected to the terminal by free people mover. Budget 45 min for car return plus people mover plus check-in.", "color": "#c62828"}, "attr": {"tip": "Leave Orange Lake Resort no later than 16:30. Return hire car at the Rental Car Center first \u2013 it is connected to the terminal by free automated people mover.", "tip_color": "#FFEBEE", "tip_border": "#C62828", "sections": [{"title": "Final Morning Options", "items": [{"icon": "\ud83d\udecd\ufe0f", "name": "Disney Springs (free)", "desc": "10 minutes from the resort \u2013 perfect final morning. Last chance for Disney souvenirs at the World of Disney store. No park ticket needed. Free parking.", "tags": ["family"]}, {"icon": "\ud83c\udfca", "name": "Orange Lake Resort Pool", "desc": "Final dip before a long flight. Resort has multiple pools including the River Island water park. All free for resort guests.", "tags": ["water", "family"]}]}, {"title": "Departure Checklist", "items": [{"icon": "\ud83d\ude97", "name": "Return Hire Car (allow 45 min)", "desc": "Return to the MCO Rental Car Center \u2013 separate building from the terminal. People mover connects to Terminal B/C. Inspect the car thoroughly before handing back keys.", "tags": ["family"]}, {"icon": "\u2708\ufe0f", "name": "Check-In and Security", "desc": "VS74 departs 20:30. Check in from 17:30. Aim to be through security by 18:30. US pre-clearance at MCO can have long queues \u2013 allow extra time.", "tags": ["family"]}]}]}}];
+const OPTS = ["Blizzard Beach", "Typhoon Lagoon", "SeaWorld Orlando", "Aquatica Water Park", "Busch Gardens Tampa", "Epic Universe", "Universal Studios Florida", "Islands of Adventure", "Epcot \u2013 Food and Wine Festival", "Hollywood Studios", "Animal Kingdom", "Magic Kingdom", "Disney Springs (free)", "Orange Lake Resort (rest day)", "I-Drive / Shopping"];
+
+const CL = {
+  travel:   {bg:"#FFEBEE",ac:"#C62828",dark:"#B71C1C",em:"✈",name:"Travel"},
+  fixed:    {bg:"#FFF3E0",ac:"#E65100",dark:"#BF360C",em:"★",name:"Fixed Event"},
+  disney:   {bg:"#EAF7EC",ac:"#2E7D32",dark:"#1B6B30",em:"🏰",name:"Disney"},
+  seaworld: {bg:"#E3F0FF",ac:"#1565C0",dark:"#0D47A1",em:"🐋",name:"SeaWorld"},
+  universal:{bg:"#F0E8FF",ac:"#6A1B9A",dark:"#4A0E8F",em:"🎢",name:"Universal"},
+  water:    {bg:"#FFF9E0",ac:"#E65100",dark:"#B45000",em:"💦",name:"Water Parks"},
+  other:    {bg:"#F5F5F5",ac:"#424242",dark:"#333",em:"🧘",name:"Resort"},
+};
+const SI = {breakfast:"🌅",morning:"☀️",lunch:"🌤",afternoon:"⛅",dinner:"🌇",evening:"🌆",night:"🌙"};
+const SL = {breakfast:"Breakfast",morning:"Morning",lunch:"Lunch",afternoon:"Afternoon",dinner:"Dinner",evening:"Evening",night:"Night"};
+const FLEX = [2,5,6,7,8,9,10,11,12,13];
+
+var schedule = TRIP.map(function(d){
+  var info = ACT[d.main] || {};
+  return {
+    id:d.id, date:d.date, fixed:d.fixed,
+    cluster: info.cluster || d.cluster,
+    parking: info.parking || d.parking,
+    main: d.main,
+    slots: (d.slots && Object.keys(d.slots).length) ? d.slots : (info.slots || {}),
+    tip: info.tip || d.tip || "",
+    route: (d.route && d.route.dest) ? d.route : (info.route || {}),
+    attr: (d.attr && d.attr.sections) ? d.attr : (info.attr || {}),
+    provisional: info.provisional || false,
+    provisional_note: info.provisional_note || "",
+    reasoning: null
+  };
+});
+
+var expanded = new Set([2]);
+var tabState = {};
+var updating = false;
+
+// OPTIMISER
+var PREF = {
+  "Busch Gardens Tampa":[9,10],
+  "Animal Kingdom":[12,5],
+  "Magic Kingdom":[13],
+  "Epcot – Food and Wine Festival":[7,10],
+  "Hollywood Studios":[10,9],
+  "Epic Universe":[6],
+  "Universal Studios Florida":[6,5],
+  "Islands of Adventure":[6],
+  "SeaWorld Orlando":[5,2],
+  "Aquatica Water Park":[5,2],
+  "Typhoon Lagoon":[8,2],
+  "Blizzard Beach":[2,8],
+  "Orange Lake Resort (rest day)":[11],
+  "Disney Springs (free)":[11,8],
+  "I-Drive / Shopping":[11],
+};
+function score(d,a){var p=PREF[a]||[];var i=p.indexOf(d);return i>=0?i:99;}
+
+function optimise(changedId, chosen){
+  var done = new Set();
+  schedule.forEach(function(d){if(d.fixed)done.add(d.main);});
+  schedule.forEach(function(d){if(!d.fixed&&d.id<changedId)done.add(d.main);});
+  done.add(chosen);
+  var remIds = FLEX.filter(function(id){return id>changedId;});
+  var pool = OPTS.filter(function(a){return !done.has(a);});
+  var asgn = {}; asgn[changedId] = chosen;
+  var dpool = remIds.slice(), apool = pool.slice();
+  function assign(d,a){asgn[d]=a;dpool.splice(dpool.indexOf(d),1);apool.splice(apool.indexOf(a),1);}
+  var rules = [
+    [9,"Busch Gardens Tampa"],[12,"Animal Kingdom"],[13,"Magic Kingdom"],
+    [6,"Epic Universe"],[7,"Epcot – Food and Wine Festival"],[10,"Hollywood Studios"],
+    [5,"SeaWorld Orlando"],[11,"Orange Lake Resort (rest day)"]
+  ];
+  var waterParks = ["Blizzard Beach","Typhoon Lagoon"].filter(function(w){return apool.indexOf(w)>=0;});
+  waterParks.forEach(function(w,i){
+    var target = i===0 ? 2 : 8;
+    if(dpool.indexOf(target)>=0 && apool.indexOf(w)>=0) assign(target,w);
+  });
+  rules.forEach(function(r){if(dpool.indexOf(r[0])>=0&&apool.indexOf(r[1])>=0)assign(r[0],r[1]);});
+  dpool.slice().sort(function(a,b){return a-b;}).forEach(function(d){
+    if(!apool.length){asgn[d]="Orange Lake Resort (rest day)";return;}
+    var best = apool.reduce(function(b,a){return score(d,a)<score(d,b)?a:b;},apool[0]);
+    assign(d,best);
+  });
+  return asgn;
+}
+
+function handleChange(dayId, newAct){
+  if(updating) return;
+  updating = true;
+  var info = ACT[newAct] || {};
+  schedule = schedule.map(function(d){
+    if(d.id!==dayId) return d;
+    return {id:d.id,date:d.date,fixed:d.fixed,
+      cluster:info.cluster||d.cluster,parking:info.parking||d.parking,
+      main:newAct,slots:info.slots||{},tip:info.tip||"",
+      route:info.route||{},attr:info.attr||{},
+      provisional:info.provisional||false,provisional_note:info.provisional_note||"",reasoning:null};
+  });
+  expanded.add(dayId);
+  render();
+  setTimeout(function(){
+    try {
+      var asgn = optimise(dayId, newAct);
+      schedule = schedule.map(function(d){
+        if(d.fixed||!asgn[d.id]) return d;
+        var actName = asgn[d.id];
+        var i2 = ACT[actName] || {};
+        return {id:d.id,date:d.date,fixed:d.fixed,
+          cluster:i2.cluster||d.cluster,parking:i2.parking||d.parking,
+          main:actName,slots:i2.slots||{},tip:i2.tip||"",
+          route:i2.route||{},attr:i2.attr||{},
+          provisional:i2.provisional||false,provisional_note:i2.provisional_note||"",
+          reasoning:d.id===dayId?null:"Optimised for this day based on crowd levels, geography and park clusters."};
+      });
+      showToast("Schedule re-optimised! All remaining days updated.");
+    } catch(e){ showToast("Could not re-optimise – your choice was saved.","err"); }
+    finally { updating=false; render(); }
+  }, 350);
+}
+
+// SVG MAP
+function buildSVG(route, col){
+  col = col || "#1E3A5F";
+  var tf = route.toll_free;
+  var dash = tf ? "" : "8 4";
+  var tollDot = tf ? "" :
+    '<circle cx="160" cy="38" r="10" fill="#F9A825" stroke="#fff" stroke-width="2"/>' +
+    '<text x="160" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#333">$</text>' +
+    '<text x="160" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#E65100">SunPass</text>';
+  var destName = (route.dest||"").split(" ").slice(0,2).join(" ");
+  return '<svg viewBox="0 0 320 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<line x1="44" y1="36" x2="276" y2="36" stroke="'+col+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+dash+'"/>' +
+    '<circle cx="44" cy="36" r="13" fill="#1E3A5F" stroke="#F9A825" stroke-width="2.5"/>' +
+    '<text x="44" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#F9A825">OL</text>' +
+    '<text x="44" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#334">Orange Lake</text>' +
+    tollDot +
+    '<circle cx="276" cy="36" r="13" fill="'+col+'" stroke="#fff" stroke-width="2.5"/>' +
+    '<text x="276" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="16">📍</text>' +
+    '<text x="276" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#334" font-weight="700">'+destName+'</text>' +
+    '<rect x="108" y="20" width="104" height="17" rx="8" fill="'+col+'22" stroke="'+col+'" stroke-width="1.2"/>' +
+    '<text x="160" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="'+col+'">' +
+    (route.distance||"") + ' · ' + (route.time||"") + '</text>' +
+    '</svg>';
+}
+
+function mapsUrl(addr){
+  return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(ORIG)+"&destination="+encodeURIComponent(addr)+"&travelmode=driving";
+}
+
+function buildRoute(day, cfg){
+  var route = day.route || {};
+  if(!route.dest) return '<div class="route-wrap"><p style="font-size:12px;color:#888">No route info for this day.</p></div>';
+  var col = route.color || cfg.ac;
+  var tf = route.toll_free;
+  var gmUrl = mapsUrl(route.addr||route.dest);
+  var provHtml = (day.provisional && day.provisional_note)
+    ? '<div class="prov-box"><p>' + day.provisional_note + '</p></div>' : "";
+  var tollHtml = (!tf && route.roads && route.roads.length)
+    ? '<div class="info-box amber"><p><strong>Toll Roads – SunPass auto-pays:</strong><br>' + route.roads.map(function(r){return "• "+r;}).join("<br>") + '</p></div>' : "";
+  var noteHtml = route.note ? '<div class="info-box blue"><p>' + route.note + '</p></div>' : "";
+  var turnsHtml = (route.steps||[]).map(function(s,i){
+    var hasToll = /toll|sunpass|sr-4|sr-5/i.test(s);
+    return '<div class="turn"><div class="tnum">'+(i+1)+'</div><div class="ttxt">'+s+(hasToll?'<span class="toll-pill">SunPass</span>':"")+'</div></div>';
+  }).join("");
+  return '<div class="route-wrap">' +
+    '<div class="route-top"><div class="route-icon-box" style="background:'+col+'22;border:2px solid '+col+'40">📍</div>' +
+    '<div style="flex:1"><div class="route-dest">'+(route.dest||"")+'</div>' +
+    '<div class="rpills" style="margin-top:5px">' +
+    '<span class="rpill '+(tf?"rpill-green":"rpill-amber")+'">'+(tf?"✅ No tolls":"🛣️ Toll – SunPass auto")+'</span>' +
+    '<span class="rpill rpill-blue">⏱️ '+(route.time||"")+'</span>' +
+    '<span class="rpill rpill-purple">💰 '+(route.toll_est||"")+'</span>' +
+    '</div></div></div>' +
+    '<div class="rmap">'+buildSVG(route,col)+'</div>' +
+    provHtml +
+    '<div class="turns">'+turnsHtml+'</div>' +
+    tollHtml + noteHtml +
+    '<a class="gm-btn" href="'+gmUrl+'" target="_blank" rel="noopener">' +
+    '<span class="gm-btn-icon">🗺️</span><span><span class="gm-btn-main">Open in Google Maps</span><span class="gm-btn-sub">Tap to start navigation</span></span></a>' +
+    '</div>';
+}
+
+var FUNFACTS = {"Blizzard Beach": ["⛷️ Blizzard Beach is themed around a ski resort that melted in the Florida heat — hence the chairlift, ski jumps and mountain theming.", "🌊 Summit Plummet is one of the fastest free-fall water slides in the world, reaching speeds of up to 60mph.", "❄️ Despite the tropical heat, the park uses over 30,000 gallons of water per minute to keep all slides running."], "Typhoon Lagoon": ["🌊 Typhoon Lagoon's main wave pool generates 6-foot waves and holds 2.75 million gallons of water.", "🦈 The Shark Reef is one of the few places in the world where you can snorkel with actual sharks for free — included with park admission.", "🏄 The original Typhoon Lagoon surf contest was held here in the 1990s and attracted professional surfers from around the world."], "SeaWorld Orlando": ["🐋 SeaWorld Orlando opened in 1973 and was one of the first marine theme parks in the world.", "🎢 Mako, the park's hypercoaster, reaches speeds of 73mph and is the tallest, fastest and longest roller coaster in Orlando.", "🐬 SeaWorld cares for over 200 animals and has rescued more than 40,000 injured animals since the park opened."], "Aquatica Water Park": ["🌊 Aquatica opened in 2008 and was the first water park to combine animal encounters with water slides.", "🏄 The Walhalla Wave raft ride can carry up to 6 people and is one of the most technologically complex water rides in Florida.", "🦘 Aquatica is named after the ancient Australian concept of water and adventure — the Australian theme runs throughout the park."], "Busch Gardens Tampa": ["🎢 Busch Gardens Tampa opened in 1959 originally as a hospitality house for the Anheuser-Busch brewery — the rides came later.", "🦁 The park is home to over 12,000 animals across 300 species, making it one of the largest accredited zoos in the US.", "🐆 Cheetah Hunt took over 4 years to design and construct, and the theming of the savannah landscape is maintained by a full-time horticulture team."], "Epic Universe": ["🌌 Epic Universe is Universal's largest theme park ever built, covering over 750 acres — bigger than the entire existing Universal Orlando resort.", "🍄 Super Nintendo World required collaboration with Nintendo game designers to ensure every inch of the land felt like stepping inside a video game.", "⚡ The Ministry of Magic attraction uses technology never before seen in a theme park, combining physical sets, projection mapping, live performers and passenger vehicles in real time."], "Universal Studios Florida": ["🎬 Universal Studios Florida opened in 1990 and was designed so films could actually be shot in the park — several TV shows and commercials have been filmed on the lot.", "⚡ The Escape from Gringotts ride took over 3 years to build and cost an estimated $300 million — making it one of the most expensive theme park attractions ever constructed.", "🐉 Diagon Alley at Universal Studios and Hogsmeade at Islands of Adventure are connected by the Hogwarts Express — but you need a park-to-park ticket to ride it."], "Islands of Adventure": ["🏍️ Hagrid's Magical Creatures Motorbike Adventure has won the Themed Entertainment Association award for Best New Attraction multiple years in a row.", "🦕 When Islands of Adventure opened in 1999 it was considered the most technologically advanced theme park ever built at the time.", "🕷️ The Amazing Adventures of Spider-Man uses a combination of 3D film, practical sets and moving ride vehicles that was revolutionary when it opened in 1999 and has been copied by parks worldwide."], "Epcot – Food and Wine Festival": ["🌍 Epcot stands for Experimental Prototype Community of Tomorrow — Walt Disney's original vision was for a real functioning futuristic city, not a theme park.", "🎆 The World Showcase lagoon holds 40 acres of water and the nightly fireworks show uses pyrotechnics launched from barges positioned across the lake.", "🍷 The Food and Wine Festival was first held in 1996 and now attracts over 2 million visitors during its annual run — it's one of the most attended food events in the world."], "Hollywood Studios": ["⭐ Star Wars: Rise of the Resistance uses 5 separate ride systems in one attraction, making it the most complex theme park ride ever built.", "🎬 Hollywood Studios opened in 1989 as Disney-MGM Studios and was originally a working film and television production studio — you could watch real productions being filmed.", "🗼 The Tower of Terror drop sequence is randomised by computer — no two rides are exactly the same, which is why it never gets old."], "Animal Kingdom": ["🦁 Animal Kingdom is the largest Disney theme park in the world by area, covering 580 acres — nearly 5 times the size of Magic Kingdom.", "🌳 The Tree of Life at the centre of Animal Kingdom is 145 feet tall, 50 feet wide at the base, and has 325 animal carvings hand-carved into its surface.", "🦒 The Kilimanjaro Safari covers 110 acres of land and is home to over 34 species of African wildlife — the animals genuinely roam free across the savannah."], "Magic Kingdom": ["🏰 Cinderella Castle is 189 feet tall — every measurement was deliberately made slightly smaller than real size using forced perspective to make it look even taller.", "🎆 Magic Kingdom is the most visited theme park in the world, welcoming around 20 million guests per year.", "⚙️ There is an entire underground tunnel system beneath Magic Kingdom called the Utilidors — cast members travel through these tunnels to appear in the right area of the park without breaking the theming above ground."], "Disney Springs (free)": ["🛍️ The World of Disney store at Disney Springs is the largest Disney merchandise store on Earth, covering over 51,000 square feet.", "🚗 Disney Springs is built around the concept of a Florida waterfront town that grew up around a natural spring — the water features and dockside areas are all part of the original design.", "🎭 Disney Springs hosts over 60 restaurants and entertainment venues and welcomes around 8 million visitors per year — all without a single park ticket."], "Orange Lake Resort (rest day)": ["🏌️ Orange Lake Resort is one of the largest vacation ownership resorts in the world, spanning over 1,450 acres with four distinct villages.", "🏊 The resort has over 20 pools including the famous River Island outdoor water park, which has its own lazy river, waterslides and a sandy beach.", "🎾 Orange Lake has hosted numerous professional tennis and golf events — the Arnold Palmer mini golf course is designed by the legendary golfer himself."], "Discovery Cove": ["🐬 Discovery Cove deliberately limits daily attendance to around 1,300 guests per day — making it one of the most exclusive theme park experiences in Florida.", "🐠 The Grand Reef at Discovery Cove holds 1.3 million gallons of saltwater and is home to over 100 species of tropical fish, sharks, rays and eels.", "🦜 The Explorer's Aviary at Discovery Cove is home to over 250 birds from 50 different species, including exotic parrots, toucans and honeyeaters that will land directly on your arm."]};
+
+function buildAttractions(day, cfg){
+  var data = day.attr || {};
+
+  // Build fun facts block (works for all days, with or without sections)
+  var facts = (typeof FUNFACTS !== 'undefined' && FUNFACTS[day.main]) ? FUNFACTS[day.main] : [];
+  var factsHtml = facts.length ? '<div class="attr-section"><div class="attr-sec-title" style="color:'+cfg.ac+'">🎉 Fun Facts</div><div class="attr-grid">'
+    +facts.map(function(f){
+      var parts = f.split(' ');
+      var icon = parts[0];
+      var text = parts.slice(1).join(' ');
+      return '<div class="attr-card"><div class="attr-icon" style="background:'+cfg.ac+'15;font-size:20px">'+icon+'</div>'
+        +'<div style="flex:1;min-width:0"><div class="attr-desc" style="color:#0C4A6E;font-weight:700;font-size:11px;line-height:1.5">'+text+'</div></div></div>';
+    }).join('')
+    +'</div></div>' : '';
+
+  // No sections — just show facts and a tip
+  if(!data.sections || !data.sections.length){
+    return '<div class="attr-wrap">'+factsHtml+'<div class="tip-panel" style="background:'+cfg.ac+'10;border-left:4px solid '+cfg.ac+'"><p>No specific attraction suggestions for this day.</p></div></div>';
+  }
+
+  // Build tip block
+  var tipHtml = data.tip ? '<div class="attr-tip" style="background:'+(data.tip_color||cfg.ac+'10')+';border-left:4px solid '+(data.tip_border||cfg.ac)+';border-radius:10px;margin-bottom:13px"><span style="font-size:18px;flex-shrink:0">💡</span><span style="font-size:11px;color:#1a2d42;font-weight:700;line-height:1.55">'+data.tip+'</span></div>' : "";
+
+  // Build sections
+  var secHtml = data.sections.map(function(sec){
+    var itemsHtml = sec.items.map(function(item){
+      var tagLabels = {thrill:"🎢 Thrill",family:"👨‍👩‍👧 Family",show:"🎭 Show",animal:"🐾 Animals",food:"🍽️ Dining",water:"💦 Water",book:"📌 Book Ahead"};
+      var tagsHtml = (item.tags||[]).map(function(t){return '<span class="atag atag-'+t+'">'+(tagLabels[t]||t)+'</span>';}).join("");
+      return '<div class="attr-card"><div class="attr-icon" style="background:'+cfg.ac+'15">'+item.icon+'</div>'
+        +'<div style="flex:1;min-width:0"><div class="attr-name">'+item.name+'</div>'
+        +'<div class="attr-desc">'+item.desc+'</div>'
+        +'<div class="attr-tags">'+tagsHtml+'</div></div></div>';
+    }).join("");
+    return '<div class="attr-section"><div class="attr-sec-title" style="color:'+cfg.ac+'">'+sec.title+'</div><div class="attr-grid">'+itemsHtml+'</div></div>';
+  }).join("");
+
+  return '<div class="attr-wrap">'+tipHtml+secHtml+factsHtml+'</div>';
+}
+
+function showToast(msg,type){
+  var w=document.getElementById("tw");
+  var t=document.createElement("div");
+  t.className="toast";
+  t.style.background=type==="err"?"#DC2626":"linear-gradient(135deg,#0369A1,#0EA5E9)";
+  t.textContent=msg;
+  w.innerHTML="";w.appendChild(t);
+  setTimeout(function(){if(w.contains(t))w.removeChild(t);},4000);
+}
+
+function parkStyle(p){
+  return(p&&(p.indexOf("FREE")>=0||p==="$0"))?{bg:"#E8F5E9",color:"#1B5E20"}:{bg:"#FFEBEE",color:"#C62828"};
+}
+
+function totalPark(){
+  return schedule.reduce(function(s,d){var m=d.parking&&d.parking.match(/\$(\d+)/);return s+(m?parseInt(m[1]):0);},0);
+}
+
+function render(){
+  // Stats
+  document.getElementById("stats").innerHTML =
+    [["14","Days"],["4","Fixed"],["10","Your choices"],["~$"+totalPark(),"Est. parking"]]
+    .map(function(x){return '<div class="stat"><div class="stat-v">'+x[0]+'</div><div class="stat-l">'+x[1]+'</div></div>';}).join("");
+
+  // Legend
+  document.getElementById("lgd").innerHTML = Object.keys(CL).filter(function(k){return k!=="fixed";}).map(function(k){
+    var c=CL[k];
+    return '<span class="lb" style="background:'+c.bg+';color:'+c.dark+';border:1px solid '+c.dark+'30">'+c.em+' '+c.name+'</span>';
+  }).join("");
+
+  // Days
+  var html = "";
+  schedule.forEach(function(day){
+    var cfg = CL[day.cluster] || CL.other;
+    var isE = expanded.has(day.id);
+    var tab = tabState[day.id] || "slots";
+    var parts = day.date.split(" ");
+    var ps = parkStyle(day.parking);
+
+    var actHtml = day.fixed
+      ? '<div class="act-title">'+day.main+'</div>'
+      : '<select class="card-sel" data-id="'+day.id+'" style="border:2px solid '+cfg.ac+'40"'+(updating?' disabled':'')+'>' +
+        OPTS.map(function(o){return '<option value="'+o+'"'+(o===day.main?' selected':'')+'>'+o+'</option>';}).join("") +
+        '</select>';
+
+    var provHtml = day.provisional ? '<span class="tag tag-prov">⚠️ Provisional</span>' : "";
+
+    var bodyHtml = "";
+    if(isE){
+      var tabHtml = '<div class="tabs">' +
+        '<div class="tab'+(tab==="slots"?" on":"")+'" data-tab="slots" data-tid="'+day.id+'" style="color:'+cfg.ac+'">📅 Schedule</div>' +
+        '<div class="tab'+(tab==="attr"?" on":"")+'" data-tab="attr" data-tid="'+day.id+'" style="color:'+cfg.ac+'">🎡 Attractions</div>' +
+        '<div class="tab'+(tab==="route"?" on":"")+'" data-tab="route" data-tid="'+day.id+'" style="color:'+cfg.ac+'">🗺️ Route</div>' +
+        '</div>';
+
+      var content = "";
+      if(tab==="slots"){
+        var rows = Object.keys(SL).map(function(k){
+          var raw = (day.slots&&day.slots[k]) || "–";
+          var isAdv = raw.indexOf("**")===0;
+          var txt = isAdv ? raw.slice(2).trim() : raw;
+          return '<div class="srow">' +
+            '<div class="slbl" style="background:'+cfg.ac+'15"><span class="sico">'+SI[k]+'</span><span class="stxt" style="color:'+cfg.ac+'">'+SL[k]+'</span></div>' +
+            '<div class="sval">'+(isAdv?'<span class="book-tag">BOOK AHEAD</span>':'')+txt+'</div></div>';
+        }).join("");
+        var tipHtml = (day.reasoning||day.tip)
+          ? '<div class="tip-panel" style="background:'+cfg.ac+'10;border-left:4px solid '+cfg.ac+'">' +
+            (day.reasoning?'<p><strong>Why this day?</strong> '+day.reasoning+'</p>':"") +
+            (day.tip?'<p>💡 '+day.tip+'</p>':"") + '</div>' : "";
+        content = '<div class="slots-wrap">'+rows+'</div>'+tipHtml;
+      } else if(tab==="attr"){
+        content = buildAttractions(day, cfg);
+      } else {
+        content = buildRoute(day, cfg);
+      }
+      bodyHtml = '<div class="card-body">'+tabHtml+content+'</div>';
+    }
+
+    html += '<div class="card'+(updating&&!day.fixed?" upd":"")+'" style="background:'+cfg.bg+';border:2px solid '+cfg.ac+(day.fixed?"":"30")+'">' +
+      '<div class="card-hdr" data-tid="'+day.id+'">' +
+      '<div class="dbadge" style="background:linear-gradient(135deg,'+cfg.ac+','+cfg.dark+')">' +
+      '<div class="dbadge-dow">'+parts[0]+'</div><div class="dbadge-d">'+parts[1]+'</div><div class="dbadge-mon">'+parts.slice(2).join(" ")+'</div></div>' +
+      '<div style="min-width:0">' +
+      '<div class="act-top"><span class="act-em">'+cfg.em+'</span><span class="act-daynum" style="color:'+cfg.ac+'">Day '+day.id+'</span>' +
+      (day.fixed?'<span class="tag tag-lock">Locked</span>':"")+provHtml+
+      (updating&&!day.fixed?'<span style="color:'+cfg.ac+';font-size:9px;animation:pulse 1s infinite;font-weight:800"> ⟳ Updating</span>':"")+
+      '</div>'+actHtml+
+      '<span class="park-tag" style="background:'+ps.bg+';color:'+ps.color+'">🅿️ '+day.parking+'</span>' +
+      '</div>' +
+      '<div class="chev'+(isE?" open":"")+'" style="color:'+cfg.ac+'">▾</div>' +
+      '</div>'+bodyHtml+'</div>';
+  });
+  document.getElementById("days").innerHTML = html;
+
+  document.querySelectorAll(".card-hdr").forEach(function(el){
+    el.addEventListener("click",function(e){
+      if(e.target.tagName==="SELECT"||e.target.tagName==="OPTION") return;
+      var id = parseInt(el.dataset.tid);
+      if(expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      render();
+    });
+  });
+  document.querySelectorAll(".card-sel").forEach(function(sel){
+    sel.addEventListener("change",function(e){
+      e.stopPropagation();
+      handleChange(parseInt(sel.dataset.id), sel.value);
+    });
+  });
+  document.querySelectorAll(".tab").forEach(function(el){
+    el.addEventListener("click",function(e){
+      e.stopPropagation();
+      tabState[parseInt(el.dataset.tid)] = el.dataset.tab;
+      render();
+    });
+  });
+}
+
+
+// ── BUDGET ESTIMATES ─────────────────────────────────────────────────────────
+// All costs in USD. Based on 2026 prices and typical family-of-4 spending.
+// Notes on methodology:
+// - Parking: exact known costs from schedule
+// - Food: per-day estimate for couple of 2 (adjust for your group size)
+// - Tickets: pre-purchased costs (Discovery Cove all-incl, MNSSHP, Epic Universe, water park add-ons)
+// - Extras: Lightning Lane, locker rentals, tips, incidentals
+// - Merch: conservative estimate – Disney parks average $60-120 per family visit
+// - Total is in USD; approx divide by 1.28 for GBP (check current rate)
+
+var BUDGET_DATA = {
+  parking: [
+    {day:"Day 1 – Arrival",            val:0,  note:"No park"},
+    {day:"Day 2 – Blizzard Beach",     val:35, note:"Disney parking"},
+    {day:"Day 3 – Discovery Cove",     val:0,  note:"FREE always"},
+    {day:"Day 4 – MK + MNSSHP",       val:35, note:"MK parking"},
+    {day:"Day 5 – SeaWorld",           val:0,  note:"FREE always"},
+    {day:"Day 6 – Epic Universe",      val:30, note:"Universal parking"},
+    {day:"Day 7 – Epcot",             val:35, note:"Disney parking"},
+    {day:"Day 8 – Typhoon Lagoon",     val:35, note:"Disney parking"},
+    {day:"Day 9 – Busch Gardens",      val:0,  note:"FREE (SeaWorld lot + shuttle)"},
+    {day:"Day 10 – Hollywood Studios", val:35, note:"Disney parking"},
+    {day:"Day 11 – Rest Day",         val:0,  note:"On-site"},
+    {day:"Day 12 – Animal Kingdom",    val:35, note:"Disney parking"},
+    {day:"Day 13 – Magic Kingdom",     val:35, note:"Disney parking"},
+    {day:"Day 14 – Departure",        val:0,  note:"No park"},
+  ],
+  tickets: [
+    {label:"Disney park tickets (10 days)",  val:0,   note:"Pre-purchased in UK – not shown here"},
+    {label:"MNSSHP party tickets",           val:0,   note:"Already booked – not shown here"},
+    {label:"Discovery Cove all-inclusive",   val:0,   note:"Already booked – not shown here"},
+    {label:"Epic Universe tickets (x2)",     val:170, note:"Approx $85/person x2"},
+    {label:"Water park add-on x2 days",      val:148, note:"Approx $74/person x2 days"},
+    {label:"SeaWorld All Day Dining x2 days",val:50,  note:"Approx $25/person x2 (pre-purchase online)"},
+    {label:"Busch Gardens All Day Dining",   val:50,  note:"Approx $25/person x2 (pre-purchase online)"},
+    {label:"Lightning Lane Multi Pass",      val:100, note:"Approx $25/person x2 on Disney days (varies)"},
+    {label:"Individual Lightning Lanes",     val:60,  note:"Rise of Resistance, Guardians, Flight of Passage"},
+    {label:"Busch Gardens Serengeti Safari", val:40,  note:"Approx $20/person x2 (optional upgrade)"},
+  ],
+  food: [
+    {label:"Arrival day (Olive Garden + groceries)", val:60,  note:"Dinner + villa stocking"},
+    {label:"Blizzard Beach day",        val:50,  note:"Park dining for 2"},
+    {label:"Discovery Cove",           val:0,   note:"ALL-INCLUSIVE – food included!"},
+    {label:"MK + MNSSHP day",          val:70,  note:"In-park dining + MNSSHP food"},
+    {label:"SeaWorld day",             val:25,  note:"All Day Dining covers meals (pre-purchased)"},
+    {label:"Epic Universe day",        val:65,  note:"In-park dining for 2"},
+    {label:"Epcot – Food & Wine",      val:90,  note:"F&W booths are addictive! Budget generously"},
+    {label:"Typhoon Lagoon day",       val:50,  note:"Park dining + Top Golf dinner"},
+    {label:"Busch Gardens day",        val:25,  note:"All Day Dining covers meals (pre-purchased)"},
+    {label:"Hollywood Studios day",    val:70,  note:"Sci-Fi Dine + in-park dining"},
+    {label:"Rest day + Senor Frogs",   val:60,  note:"Resort dining + I-Drive evening"},
+    {label:"Animal Kingdom day",       val:55,  note:"In-park + Cheddars dinner"},
+    {label:"Magic Kingdom day",        val:65,  note:"In-park + late night Dave & Busters"},
+    {label:"Departure day",           val:25,  note:"Airport + light lunch"},
+  ],
+  merch: [
+    {label:"Magic Kingdom",            val:40,  note:"Ears, pins, keepsakes"},
+    {label:"Epcot – World Showcase",   val:30,  note:"Country pavilion gifts, F&W merchandise"},
+    {label:"Hollywood Studios",        val:35,  note:"Star Wars merch, collectibles"},
+    {label:"Animal Kingdom",          val:25,  note:"Conservation-themed gifts"},
+    {label:"Epic Universe",           val:40,  note:"Nintendo / HP / Dragon merch – budget extra!"},
+    {label:"SeaWorld",                val:15,  note:"Animal adoption packs etc"},
+    {label:"Busch Gardens",           val:15,  note:""},
+    {label:"Disney Springs",          val:40,  note:"World of Disney store – be warned!"},
+    {label:"I-Drive / Premium Outlets",val:80,  note:"Shopping day – highly variable"},
+  ],
+  extras: [
+    {label:"Sunscreen (pack from UK!)", val:0,  note:"Much cheaper at home – buy before you go"},
+    {label:"Locker rentals",           val:30,  note:"Approx $15/day on water park and busy days"},
+    {label:"Gratuities / tips",        val:60,  note:"15-20% on sit-down meals – budget carefully"},
+    {label:"Busch Gardens photo pass", val:20,  note:"Optional"},
+    {label:"Disney Memory Maker",      val:170, note:"Unlimited digital photos across all Disney parks – worth every cent for couples"},
+    {label:"Travel insurance",         val:0,   note:"Should already be purchased – check you're covered"},
+    {label:"Fuel for hire car",        val:80,  note:"Approx 14 days driving around Orlando"},
+    {label:"Tolls (SunPass – auto)",   val:25,  note:"Approx total across all toll days"},
+    {label:"Laundry (villa)",          val:20,  note:"Coin laundry or villa washer"},
+    {label:"Convenience / snacks",     val:40,  note:"Villa snacks, drinks, poolside needs"},
+  ]
+};
+
+var budgetOpen = false;
+
+function calcTotals(){
+  var parking = BUDGET_DATA.parking.reduce(function(s,r){return s+r.val;},0);
+  var tickets = BUDGET_DATA.tickets.reduce(function(s,r){return s+r.val;},0);
+  var food    = BUDGET_DATA.food.reduce(function(s,r){return s+r.val;},0);
+  var merch   = BUDGET_DATA.merch.reduce(function(s,r){return s+r.val;},0);
+  var extras  = BUDGET_DATA.extras.reduce(function(s,r){return s+r.val;},0);
+  var grand   = parking+tickets+food+merch+extras;
+  return {parking:parking,tickets:tickets,food:food,merch:merch,extras:extras,grand:grand};
+}
+
+function renderBudget(){
+  var t = calcTotals();
+  var g = t.grand;
+  var gpb = Math.round(g/1.28); // approx GBP
+
+  var cats = [
+    {icon:"🅿️", label:"Parking",  val:t.parking, color:"#F9A825"},
+    {icon:"🎟️", label:"Tickets",  val:t.tickets, color:"#6A1B9A"},
+    {icon:"🍽️", label:"Food",     val:t.food,    color:"#2E7D32"},
+    {icon:"🛍️", label:"Merch",    val:t.merch,   color:"#1565C0"},
+    {icon:"➕",  label:"Extras",   val:t.extras,  color:"#E65100"},
+    {icon:"💷",  label:"~GBP",     val:gpb,       color:"#7B1FA2"},
+  ];
+
+  var catsHtml = cats.map(function(c){
+    var pct = g>0 ? Math.round(c.val/g*100) : 0;
+    return '<div class="budget-cat">'
+      +'<div class="budget-cat-icon">'+c.icon+'</div>'
+      +'<div class="budget-cat-val">$'+c.val.toLocaleString()+'</div>'
+      +'<div class="budget-cat-lbl">'+c.label+'</div>'
+      +'<div class="budget-cat-bar"><div class="budget-cat-fill" style="width:'+pct+'%;background:'+c.color+'"></div></div>'
+      +'</div>';
+  }).map(function(h,i){return i===5?h.replace('$'+gpb.toLocaleString(),'£'+gpb.toLocaleString()):h;}).join("");
+
+  // Breakdown sections
+  function section(title, rows, showNote){
+    var total = rows.reduce(function(s,r){return s+r.val;},0);
+    var rowsHtml = rows.map(function(r){
+      var cls = r.val===0 ? (r.note&&r.note.toLowerCase().indexOf('incl')>=0?'inc':'free') : '';
+      var display = r.val===0 ? (r.note&&r.note.toLowerCase().indexOf('booked')>=0?'Booked':'FREE') : '$'+r.val;
+      return '<div class="budget-row">'
+        +'<div class="budget-row-icon">'+(r.icon||'•')+'</div>'
+        +'<div class="budget-row-label">'+(r.label||r.day||'')+'</div>'
+        +(showNote&&r.note?'<div class="budget-row-note">'+r.note+'</div>':'')
+        +'<div class="budget-row-val '+cls+'">'+display+'</div>'
+        +'</div>';
+    }).join("");
+    return '<div class="budget-section-title">'+title+' — $'+total.toLocaleString()+'</div>'+rowsHtml;
+  }
+
+  // Augment rows with icons
+  var parkRows = BUDGET_DATA.parking.map(function(r){return Object.assign({icon:'🅿️'},r);});
+  var tickRows = BUDGET_DATA.tickets.map(function(r){return Object.assign({icon:'🎟️'},r);});
+  var foodRows = BUDGET_DATA.food.map(function(r){return Object.assign({icon:'🍽️'},r);});
+  var merchRows= BUDGET_DATA.merch.map(function(r){return Object.assign({icon:'🛍️'},r);});
+  var extRows  = BUDGET_DATA.extras.map(function(r){return Object.assign({icon:'➕'},r);});
+
+  var savingsHtml = '<div class="budget-savings">'
+    +'<div class="budget-savings-title">💚 Savings already locked in</div>'
+    +'<div class="budget-saving-row">✅ Discovery Cove parking — saves $35</div>'
+    +'<div class="budget-saving-row">✅ SeaWorld parking (x2 days) — saves $70</div>'
+    +'<div class="budget-saving-row">✅ Busch Gardens free shuttle — saves $35 + ~$15 BG parking</div>'
+    +'<div class="budget-saving-row">✅ Disney 1 parking fee covers all 4 parks</div>'
+    +'<div class="budget-saving-row">✅ Discovery Cove all-inclusive — food, drinks, snorkel gear all FREE</div>'
+    +'<div class="budget-saving-row">✅ SeaWorld + BG All Day Dining pre-purchased — saves ~30% vs gate price</div>'
+    +'<div class="budget-saving-row">✅ Bringing sunscreen from UK — saves ~$60 vs park prices</div>'
+    +'<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(46,125,50,.3);font-size:11px;color:#A5D6A7;font-weight:700">Total estimated savings: ~$300+ vs paying full price</div>'
+    +'</div>';
+
+  var discHtml = '<div class="budget-disclaimer">'
+    +'* Estimates based on couple of 2, Sept 2026 USD prices. Excludes pre-purchased Disney park tickets, MNSSHP, Discovery Cove (already booked). '
+    +'Exchange rate approx $1.28/£1 — check current rate. Food and merch are highly variable — treat as a guide. '
+    +'Tap to collapse.'
+    +'</div>';
+
+  var breakdownHtml = '<div class="budget-breakdown'+(budgetOpen?' open':'')+'">'
+    +section('🅿️ Parking', parkRows, true)
+    +section('🎟️ Additional Tickets & Bookings', tickRows, true)
+    +section('🍽️ Food & Dining', foodRows, true)
+    +section('🛍️ Merchandise & Shopping', merchRows, true)
+    +section('➕ Extras & Incidentals', extRows, true)
+    +savingsHtml
+    +discHtml
+    +'</div>';
+
+  document.getElementById('budget-panel').innerHTML =
+    '<div class="budget-summary" id=\"budget-tap\">'
+    +'<div class="budget-summary-top">'
+    +'<div><div class="budget-total-label">Estimated trip cost</div>'
+    +'<div class="budget-total-val">$'+g.toLocaleString()+'</div>'
+    +'<div class="budget-total-note">approx £'+gpb.toLocaleString()+' · excl. pre-purchased tickets · couple of 2 · tap to expand</div>'
+    +'</div>'
+    +'<div class="budget-toggle-icon'+(budgetOpen?' open':'')+'">▾</div>'
+    +'</div>'
+    +'<div class="budget-cats">'+catsHtml+'</div>'
+    +'</div>'
+    +breakdownHtml;
+  var bsum = document.getElementById('budget-tap');
+  if(bsum) bsum.addEventListener('click', toggleBudget);
+}
+
+function toggleBudget(){
+  budgetOpen = !budgetOpen;
+  renderBudget();
+}
+
+renderBudget();
+
+// ═══════════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showPage(name){
+  ['itinerary','heatmap','checklist','menus'].forEach(function(p){
+    document.getElementById('pg-'+p).classList.toggle('active', p===name);
+    var btn=document.getElementById('nav-'+p);
+    if(btn){
+      btn.querySelector('.bnav-lbl').style.color = p===name ? '#0369A1' : '#94A3B8';
+      btn.querySelector('.bnav-icon').style.filter = p===name ? 'drop-shadow(0 0 5px rgba(249,168,37,.7))' : '';
+    }
+  });
+  window.scrollTo(0,0);
+  if(name==='heatmap') renderHeatmap();
+  if(name==='checklist') renderChecklist();
+  if(name==='menus') renderMenus();
+}
+
+// ═══════════════════════════════════════════════════════
+// COUNTDOWN TIMER
+// ═══════════════════════════════════════════════════════
+var DEPART = new Date('2026-09-05T12:10:00'); // VS73 departs Manchester 12:10
+
+function updateCountdown(){
+  var now = new Date();
+  var diff = DEPART - now;
+  var el = document.getElementById('countdown');
+  var msg = document.getElementById('cd-msg');
+  if(!el) return;
+  if(diff <= 0){
+    // Trip has started or passed
+    var RETURN = new Date('2026-09-19T20:30:00'); // VS74 departs MCO
+    var diff2 = RETURN - now;
+    if(diff2 > 0){
+      var days = Math.floor(diff2/(1000*60*60*24));
+      var hrs  = Math.floor((diff2%(1000*60*60*24))/(1000*60*60));
+      el.innerHTML = mkCD(days,'Days') + mkCD(hrs,'Hours');
+      if(msg) msg.textContent = "🌴 YOU'RE ON HOLIDAY! " + days + " days " + hrs + " hrs until home";
+    } else {
+      el.innerHTML = '<div class="cd-block"><div class="cd-val">🌴</div><div class="cd-lbl">Trip complete!</div></div>';
+      if(msg) msg.textContent = "Hope you had an amazing time! 🏰";
+    }
+    return;
+  }
+  var days = Math.floor(diff/(1000*60*60*24));
+  var hrs  = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  var mins = Math.floor((diff%(1000*60*60))/(1000*60));
+  var secs = Math.floor((diff%(1000*60))/1000);
+  el.innerHTML = mkCD(days,'Days') + mkCD(hrs,'Hours') + mkCD(mins,'Mins') + mkCD(secs,'Secs');
+  if(msg){
+    if(days===0 && hrs===0) msg.textContent = "✈️ Wheels up TODAY! Have the most amazing trip!";
+    else if(days===0) msg.textContent = "✈️ Departing today! Manchester Airport time!";
+    else if(days===1) msg.textContent = "✈️ ONE SLEEP TO GO! ✈️";
+    else if(days<=7) msg.textContent = "🌴 So close! " + days + " days until VS73 departs Manchester!";
+    else msg.textContent = "🌴 Counting down to VS73 Manchester → Orlando";
+  }
+}
+function mkCD(v,l){return '<div class="cd-block"><div class="cd-val">'+String(v).padStart(2,'0')+'</div><div class="cd-lbl">'+l+'</div></div>';}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ═══════════════════════════════════════════════════════
+// CROWD HEATMAP
+// ═══════════════════════════════════════════════════════
+// Crowd levels 1-5 based on: day of week, park reputation, September patterns
+// 1=Very Quiet, 2=Quiet, 3=Moderate, 4=Busy, 5=Very Busy
+var HEATMAP = [
+  {id:1, date:"Sat 05", dow:"SAT", park:"✈ Arrival Day", cluster:"travel", crowd:0,
+   detail:"Travel day – no park", tip:""},
+  {id:2, date:"Sun 06", dow:"SUN", park:"Blizzard Beach", cluster:"water", crowd:3,
+   detail:"Water parks busier Sun but afternoon storms thin crowds",
+   tip:"Arrive at 10am opening. Afternoon storms 2-4pm naturally clear the queues."},
+  {id:3, date:"Mon 07", dow:"MON", park:"Discovery Cove", cluster:"seaworld", crowd:1,
+   detail:"Limited attendance resort – set daily capacity means no crowds",
+   tip:"Discovery Cove caps attendance – you will never feel crowded here."},
+  {id:4, date:"Tue 08", dow:"TUE", park:"Magic Kingdom + MNSSHP", cluster:"disney", crowd:2,
+   detail:"Party night = lighter daytime crowds – most guests stay away",
+   tip:"MNSSHP party nights reduce daytime MK attendance significantly. Rope drop queues will be shorter than a normal Tuesday."},
+  {id:5, date:"Wed 09", dow:"WED", park:"SeaWorld Orlando", cluster:"seaworld", crowd:1,
+   detail:"Wednesday = SeaWorld's 2nd quietest day of the week",
+   tip:"Midweek SeaWorld is exceptionally quiet in September. Ice Breaker may be near walk-on in the morning."},
+  {id:6, date:"Thu 10", dow:"THU", park:"Epic Universe", cluster:"universal", crowd:2,
+   detail:"Thursday quieter than Friday/weekend at Epic Universe",
+   tip:"Thursday is the sweet spot for Epic Universe – after the midweek lull but before the Friday surge. Virtual Lines will still fill fast though – have the app ready."},
+  {id:7, date:"Fri 11", dow:"FRI", park:"Epcot – Food & Wine", cluster:"disney", crowd:2,
+   detail:"Friday quieter than weekend at Epcot",
+   tip:"Epcot Food & Wine booths get busier from Friday evening. Hit them at 11am opening for shortest waits."},
+  {id:8, date:"Sat 12", dow:"SAT", park:"Typhoon Lagoon", cluster:"water", crowd:4,
+   detail:"Saturday is the busiest day at water parks – arrive early",
+   tip:"Arrive at 10am opening or earlier. Afternoon thunderstorms (2-4pm) reliably clear the park. Crush n Gusher at opening."},
+  {id:9, date:"Sun 13", dow:"SUN", park:"Busch Gardens Tampa", cluster:"seaworld", crowd:2,
+   detail:"Busch Gardens quiet Sunday vs busy Saturday – Monday is better but this works",
+   tip:"Sunday is quieter than Saturday at Busch Gardens. Monday would be quieter still but shuttle timing may not allow it."},
+  {id:10, date:"Mon 14", dow:"MON", park:"Hollywood Studios", cluster:"disney", crowd:2,
+   detail:"Monday quieter at HS – unlike Magic Kingdom where Monday is the busiest",
+   tip:"Hollywood Studios is one of the few Disney parks where Monday is not the busiest day. Rise of the Resistance Lightning Lane will still sell out though."},
+  {id:11, date:"Tue 15", dow:"TUE", park:"Orange Lake Resort", cluster:"other", crowd:0,
+   detail:"On-site rest day – no park crowds",
+   tip:"Perfect midweek recharge. All resort facilities will be quiet on a Tuesday."},
+  {id:12, date:"Wed 16", dow:"WED", park:"Animal Kingdom", cluster:"disney", crowd:1,
+   detail:"Wednesday = Disney's quietest park day overall",
+   tip:"Wednesday is consistently the lightest crowd day across all Disney parks. Animal Kingdom on a Wednesday in September is as quiet as it gets. Flight of Passage Lightning Lane may last until mid-afternoon."},
+  {id:13, date:"Thu 17", dow:"THU", park:"Magic Kingdom", cluster:"disney", crowd:2,
+   detail:"Thursday good for MK – avoid Monday which is MK's busiest day",
+   tip:"Thursday is the best weekday for Magic Kingdom. Avoid Mondays at MK – it's consistently the busiest day as weekend visitors extend their stays."},
+  {id:14, date:"Fri 18", dow:"FRI", park:"✈ Departure Day", cluster:"travel", crowd:0,
+   detail:"Departure day – no park", tip:""},
+];
+
+var CROWD_CONFIG = [
+  {level:0, label:"N/A",        color:"#CBD5E1", bg:"#F8FAFC",  icon:"–",  dots:0},
+  {level:1, label:"Very Quiet", color:"#16A34A", bg:"#DCFCE7",  icon:"😄", dots:1},
+  {level:2, label:"Quiet",      color:"#2563EB", bg:"#DBEAFE",  icon:"🙂", dots:2},
+  {level:3, label:"Moderate",   color:"#D97706", bg:"#FEF3C7",  icon:"😐", dots:3},
+  {level:4, label:"Busy",       color:"#EA580C", bg:"#FFEDD5",  icon:"😬", dots:4},
+  {level:5, label:"Very Busy",  color:"#DC2626", bg:"#FEE2E2",  icon:"😰", dots:5},
+];
+var CLU_COLS = {disney:"#16A34A",seaworld:"#2563EB",universal:"#7C3AED",water:"#D97706",travel:"#E11D48",other:"#0EA5E9"};
+
+function renderHeatmap(){
+  var body = document.getElementById('heatmap-body');
+  if(!body || body.dataset.rendered) return;
+  body.dataset.rendered = '1';
+
+  var introHtml = '<div class="heatmap-intro">'
+    +'📊 <strong>September 2026 is the quietest month of the year at every Orlando park.</strong> '
+    +'Crowd levels below are relative to other days in September – even a "Busy" rating here would be Quiet in July. '
+    +'Tap any row for the crowd tip for that day.'
+    +'</div>';
+
+  var legendHtml = '<div class="hm-legend">'
+    +CROWD_CONFIG.filter(function(c){return c.level>0;}).map(function(c){
+      return '<div class="hm-leg-item"><div class="hm-leg-dot" style="background:'+c.color+'"></div>'+c.label+'</div>';
+    }).join('')
+    +'</div>';
+
+  var rows = HEATMAP.map(function(day){
+    var cc = CROWD_CONFIG[day.crowd] || CROWD_CONFIG[0];
+    var clr = CLU_COLS[day.cluster] || '#424242';
+    var dots = '';
+    for(var i=1;i<=5;i++){
+      dots += '<div class="hm-dot'+(i<=cc.dots?' on':'')+'" style="color:'+cc.color+'"></div>';
+    }
+        return '<div class="hm-row'+(day.tip?' hm-clickable':'')+'" data-tip="'+day.park+': '+day.tip.replace(/"/g,'&quot;')+'" style="cursor:'+(day.tip?'pointer':'default')+'">'
+      +'<div class="hm-date" style="background:linear-gradient(135deg,'+clr+','+clr+'cc)">'
+      +'<div class="hm-date-dow">'+day.dow+'</div>'
+      +'<div class="hm-date-d">'+day.date.split(' ')[1]+'</div>'
+      +'<div class="hm-date-mon">Sep</div></div>'
+      +'<div class="hm-info">'
+      +'<div class="hm-park">'+day.park+'</div>'
+      +'<div class="hm-detail">'+day.detail+'</div>'
+      +'</div>'
+      +'<div class="hm-crowd" style="background:'+cc.bg+'">'
+      +'<div class="hm-crowd-icon">'+cc.icon+'</div>'
+      +'<div class="hm-crowd-lbl" style="color:'+cc.color+'">'+cc.label+'</div>'
+      +'<div class="hm-crowd-bar">'+dots+'</div>'
+      +'</div></div>';
+  }).join('');
+
+  body.innerHTML = introHtml + '<div class="heatmap-grid">' + rows + '</div>' + legendHtml;
+  // Bind click handlers for crowd tips
+  body.querySelectorAll('.hm-clickable').forEach(function(el){
+    el.addEventListener('click', function(){
+      var tip = el.getAttribute('data-tip');
+      if(tip) showTip(tip);
+    });
+  });
+}
+
+function showTip(msg){
+  var existing = document.getElementById('hm-tip-modal');
+  if(existing) existing.remove();
+  var overlay = document.createElement('div');
+  overlay.id = 'hm-tip-modal';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;';
+  var box = document.createElement('div');
+  box.style.cssText = 'background:#fff;border-radius:16px;padding:20px 22px;max-width:360px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.4);';
+  var title = document.createElement('div');
+  title.style.cssText = 'font-size:18px;margin-bottom:10px';
+  title.textContent = '📊 Crowd Tip';
+  var body = document.createElement('div');
+  body.style.cssText = 'font-size:13px;color:#334;line-height:1.6;font-weight:600';
+  body.textContent = msg;
+  var btn = document.createElement('button');
+  btn.style.cssText = 'margin-top:16px;width:100%;padding:10px;background:#1E3A5F;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit';
+  btn.textContent = 'Got it';
+  btn.addEventListener('click', function(){ overlay.remove(); });
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) overlay.remove(); });
+  box.appendChild(title);
+  box.appendChild(body);
+  box.appendChild(btn);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+}
+
+// ═══════════════════════════════════════════════════════
+// SAVE CHECKLIST
+// ═══════════════════════════════════════════════════════
+var CHECKLIST = [
+  {section:"🚨 Book Immediately – Time-Sensitive", color:"#B71C1C", bg:"#FFEBEE", items:[
+    {id:"bk1", urgent:true, title:"Book restaurant at Epcot (Biergarten)", desc:"Via My Disney Experience app → Dining → Biergarten Restaurant. Your Epcot day is Fri 11 Sep – book from 13 July (60 days before)."},
+    {id:"bk2", urgent:true, title:"Book restaurant at Hollywood Studios (Sci-Fi Dine In)", desc:"Via My Disney Experience. Sun 13 Sep is your HS day – book from 15 July. Also book Oga's Cantina at the same time."},
+    {id:"bk3", urgent:true, title:"Book restaurant at Magic Kingdom (Be Our Guest)", desc:"Via My Disney Experience. Your MK days are Tue 8 Sep (MNSSHP) and Thu 17 Sep – book from 9 July."},
+    {id:"bk4", urgent:true, title:"Book bar at Hollywood Studios (Oga's Cantina)", desc:"Via My Disney Experience. Books out instantly – do this at the same time as Sci-Fi Dine on 15 July."},
+    {id:"bk5", urgent:true, title:"Reserve Busch Gardens free shuttle", desc:"Call 800-221-1339. Free but limited seats. Reserve for your Busch Gardens day (Mon 14 Sep)."},
+    {id:"bk6", urgent:true, title:"Buy Disney Memory Maker photo package", desc:"Buy in advance at disneyworld.disney.go.com. Covers unlimited photos across all Disney parks – great value for couples."},
+    {id:"bk7", urgent:true, title:"Buy Epic Universe tickets (x2)", desc:"UniversalOrlando.com – date specific for Thu 10 Sep. Link to Universal app immediately after purchase."},
+    {id:"bk8", urgent:true, title:"Buy SeaWorld All Day Dining add-on", desc:"SeaWorld.com – buy before travel for significant saving vs gate price. Covers both SeaWorld visit days."},
+    {id:"bk9", urgent:true, title:"Buy Busch Gardens All Day Dining add-on", desc:"BuschGardens.com – buy before travel. Covers your full Busch Gardens day with unlimited meals."},
+  ]},
+  {section:"📱 Apps – Download & Set Up at Home", color:"#4A0E8F", bg:"#F3E5F5", items:[
+    {id:"ap1", title:"My Disney Experience app", desc:"Log in with Disney account. Link park tickets, MNSSHP tickets and hotel. Enable location services and notifications."},
+    {id:"ap2", title:"Universal Orlando app", desc:"Create Universal account. Link Epic Universe ticket. Practise the Virtual Line system before you go – it's time-sensitive!"},
+    {id:"ap3", title:"SeaWorld Orlando app", desc:"Download for show schedules and wait times."},
+    {id:"ap4", title:"Google Maps – download Orlando offline map", desc:"Search Orlando Florida in Google Maps → tap the city name → Download. Works without mobile data in the parks."},
+    {id:"ap5", title:"Virgin Atlantic app – check in online", desc:"Check in 24hrs before VS73 departs (Sat 5 Sep 12:10). Download mobile boarding passes to save time at the airport."},
+  ]},
+  {section:"👕 Clothing to Pack", color:"#0369A1", bg:"#E0F2FE", items:[
+    {id:"cl1", title:"Lightweight t-shirts (7-10 days worth)", desc:"Florida in September is 32-35°C. Light, breathable fabrics only. Dark colours show sweat less. You'll wear one or two per day."},
+    {id:"cl2", title:"Shorts (5-7 pairs)", desc:"You'll live in shorts every day. Avoid jeans – they are unbearable in the Florida heat and take forever to dry."},
+    {id:"cl3", title:"One light evening layer (cardigan or zip hoodie)", desc:"Air conditioning in restaurants and park interiors is extremely cold. A light layer for evenings and indoor dining is essential."},
+    {id:"cl4", title:"Swimwear (2-3 sets per person)", desc:"Two water park days plus the resort pool. Having multiple sets means one is always dry."},
+    {id:"cl5", title:"Rash guard / UV swim top", desc:"Florida sun on the water parks is intense. A rash guard covers your shoulders and back, reducing sunscreen reapplication significantly."},
+    {id:"cl6", title:"Comfortable trainers / walking shoes (already broken in)", desc:"You'll walk 15,000-25,000 steps on park days. Never wear new shoes – blisters at a theme park are a holiday-ruiner. Break them in before departure."},
+    {id:"cl7", title:"Sandals or flip-flops (for water parks and resort)", desc:"Easy to slip on and off for water park lockers and resort pool areas. Do not wear these in the parks – too much walking."},
+    {id:"cl8", title:"One smart-casual outfit for evening dining", desc:"For sit-down restaurants like Be Our Guest, Biergarten or The BOATHOUSE at Disney Springs. Nothing formal needed – smart shorts and a clean top is fine."},
+    {id:"cl9", title:"Underwear and socks (plenty)", desc:"Pack more than you think you need. Sweating heavily every day means you'll go through socks quickly."},
+    {id:"cl10", title:"Sun hat or cap", desc:"Protect your face and neck during long outdoor queue lines. A wide-brim hat is better than a cap in direct sun."},
+    {id:"cl11", title:"Lightweight waterproof poncho (one each)", desc:"Daily afternoon storms are inevitable. A poncho from UK costs £2-3. Inside Disney it costs $15-20. Non-negotiable purchase before you go."},
+  ]},
+  {section:"🧴 Toiletries to Pack", color:"#16A34A", bg:"#DCFCE7", items:[
+    {id:"tl1", title:"High-SPF sunscreen 50+ (multiple bottles)", desc:"Florida September UV index is 11+ (Extreme). You need much more than you think. Buy in the UK – park prices are $20+ per bottle. Reapply every 90 minutes."},
+    {id:"tl2", title:"After-sun lotion / aloe vera gel", desc:"Even with sunscreen, full days in Florida sun will leave skin feeling tight. After-sun every evening keeps skin comfortable throughout the holiday."},
+    {id:"tl3", title:"Insect repellent (DEET-based)", desc:"Florida mosquitoes emerge after afternoon storms, especially at Animal Kingdom and evening park visits. DEET-based repellent is most effective."},
+    {id:"tl4", title:"Lip balm with SPF", desc:"Lips burn easily and are often forgotten. Pack a couple of SPF lip balms."},
+    {id:"tl5", title:"Blister plasters / blister prevention balm", desc:"Even in broken-in shoes, 20,000 steps a day will stress your feet. Pack Compeed or similar. Apply pre-emptively on the first couple of days."},
+    {id:"tl6", title:"Deodorant (antiperspirant strength)", desc:"You will sweat more than you ever have. Pack a strong antiperspirant and consider a spare in your day bag."},
+    {id:"tl7", title:"Hand sanitiser (small bottle for day bag)", desc:"Theme parks have thousands of guests. Hand sanitiser between rides and before eating is sensible."},
+    {id:"tl8", title:"Paracetamol / ibuprofen", desc:"Headaches from heat, dehydration or long days are common. US pharmacies sell Tylenol and Advil but bring your own to save cost."},
+    {id:"tl9", title:"Antihistamines", desc:"Florida has high pollen and a lot of tropical plants and animals. Useful if either of you suffers from allergies."},
+    {id:"tl10", title:"Travel sickness tablets (if needed)", desc:"Some motion-simulation rides at Epic Universe and Universal can trigger nausea. Worth having just in case."},
+    {id:"tl11", title:"Dry shampoo", desc:"With the heat and humidity, dry shampoo between morning showers is a game changer for looking presentable in evening photos."},
+    {id:"tl12", title:"Personal prescription medication (enough for full trip + spare)", desc:"Bring all prescribed medication from home. US prescriptions are expensive and time-consuming to obtain. Pack extra in case of delays."},
+  ]},
+  {section:"🎒 Essentials to Pack", color:"#7C3AED", bg:"#EDE9FE", items:[
+    {id:"pk1", title:"Power banks – 10,000mAh minimum (one each)", desc:"Your phone battery drains fast from apps, maps, wait times and photos. One power bank per person is not excessive."},
+    {id:"pk2", title:"Reusable water bottles", desc:"Disney allows outside food and non-alcoholic drinks in all parks. Free water at any Disney quick-service counter. A refillable bottle saves $5-8 per drink."},
+    {id:"pk3", title:"Small backpack or day bag (one each)", desc:"For water bottles, ponchos, sunscreen, snacks, power banks and any merch. Lockers cost $15+ per day – avoid them by travelling light."},
+    {id:"pk4", title:"Waterproof phone pouch", desc:"Essential for water park days (Blizzard Beach and Typhoon Lagoon) and wet rides like Kali River Rapids and Jurassic Park River Adventure."},
+    {id:"pk5", title:"Universal-to-UK plug adaptors (several)", desc:"US sockets are type A (flat two-pin). Buy a 4-pack from Amazon UK – you'll need multiple simultaneously for phones, power banks and other devices."},
+    {id:"pk6", title:"UK travel plug adaptors with USB ports", desc:"Get ones with built-in USB-A and USB-C ports so you can charge phones directly without needing a separate cable block."},
+    {id:"pk7", title:"Snacks and cereal bars", desc:"Buy in bulk from Walmart on arrival night. Parks allow snacks in bags. Saves $5-10 per snack stop and avoids overpriced park food for small hunger moments."},
+    {id:"pk8", title:"Mickey ears or Disney accessories from UK", desc:"Amazon UK Disney ears cost £12-15. Inside Magic Kingdom the same ears cost $35+. If you want them, buy before you go."},
+    {id:"pk9", title:"Lanyard for park tickets / MagicBand", desc:"Disney MagicBands or cards dangle from your wrist all day. A lanyard is more comfortable and harder to lose."},
+    {id:"pk10", title:"Portable phone fan (clip-on)", desc:"A tiny USB clip fan attached to your power bank and pointed at your face in queue lines is genuinely life-changing in 35°C heat."},
+  ]},
+  {section:"📋 Admin Before You Leave", color:"#2E7D32", bg:"#E8F5E9", items:[
+    {id:"ad1", title:"Check ESTA / travel authorisation is valid", desc:"Visit esta.cbp.dhs.gov. Must be authorised before departure. Processing is usually instant but can take days. Do not leave this late."},
+    {id:"ad2", title:"Notify your bank of travel dates", desc:"Tell your bank/card provider you will be in the USA 5-18 September. Avoids cards being blocked on first use abroad."},
+    {id:"ad3", title:"Confirm hire car booking and SunPass transponder", desc:"SunPass should be included or available to rent at the desk. Confirm in advance – it handles all Florida toll roads automatically at full speed."},
+    {id:"ad4", title:"Save car hire confirmation and emergency number", desc:"Screenshot or print the booking reference, emergency breakdown number, and drop-off instructions for MCO Rental Car Center."},
+    {id:"ad5", title:"Check travel insurance medical cover", desc:"US medical costs are extreme. Ensure your policy covers at least $500,000 medical costs. Check the exclusions and activity cover."},
+    {id:"ad6", title:"Check both passports are valid", desc:"US requires passport valid for the full duration of your stay. Check carefully – no 6-month rule for the US but any damage or wear can cause issues."},
+    {id:"ad7", title:"Water park add-on tickets (x2)", desc:"Buy Blizzard Beach and Typhoon Lagoon add-ons via disneyworld.disney.go.com before travel if not already included in your Disney ticket package."},
+  ]},
+  {section:"☀️ Day-Of Routine – Every Park Day", color:"#D97706", bg:"#FEF3C7", items:[
+    {id:"dy1", title:"Set alarm 90 min before park opening", desc:"Most parks open 9am – set alarm for 7:30am. Rope drop is the single biggest queue-reducing strategy at every Orlando park."},
+    {id:"dy2", title:"Buy Lightning Lane before leaving the villa", desc:"Open My Disney Experience in bed before getting up. Lightning Lane for Rise of the Resistance and Guardians sell out before 9am every day."},
+    {id:"dy3", title:"Fill water bottles before entering the park", desc:"Free water at any Disney quick-service counter – just ask for a cup of water. Refill throughout the day. Saves $5-8 per drink."},
+    {id:"dy4", title:"Apply sunscreen 20 min before leaving", desc:"Sunscreen needs time to absorb. Apply before leaving the villa, then set a phone timer to reapply every 90 minutes."},
+    {id:"dy5", title:"Download park map offline the night before", desc:"In-park wifi is slow and patchy. Download the park map and check show times the night before on the villa wifi."},
+    {id:"dy6", title:"Plan indoor activities for the 2-4pm storm window", desc:"Florida afternoon storms are daily and predictable. Lunch, indoor rides or air-conditioned shows during 2-4pm makes you more comfortable and beats the queue surge when the storm clears."},
+  ]},
+];
+
+var checkDone = {};
+
+function renderChecklist(){
+  var body = document.getElementById('checklist-body');
+  if(!body) return;
+
+  var totalItems = CHECKLIST.reduce(function(s,sec){return s+sec.items.length;},0);
+  var totalDone  = Object.keys(checkDone).filter(function(k){return checkDone[k];}).length;
+
+  var intro = '<div class="check-intro">'
+    +'<div class="check-intro-icon">⚠️</div>'
+    +'<div class="check-intro-text">'
+    +'<strong>'+totalDone+' of '+totalItems+' items complete</strong><br>'
+    +'Some ADRs (Advance Dining Reservations) must be booked 60 days before your visit date. If your first Disney park day is Fri 11 Sep, your 60-day window opened 13 July. Act immediately!'
+    +'</div></div>';
+
+  var sectionsHtml = CHECKLIST.map(function(sec){
+    var done = sec.items.filter(function(i){return checkDone[i.id];}).length;
+    var itemsHtml = sec.items.map(function(item){
+      var isDone = !!checkDone[item.id];
+      return '<div class="check-item'+(isDone?' done':'')+(item.urgent&&!isDone?' urgent':'')+'" data-checkid="'+item.id+'">'
+        +'<div class="check-box">'+(isDone?'✓':'')+'</div>'
+        +'<div><div class="check-title">'+item.title+'</div><div class="check-desc">'+item.desc+'</div></div>'
+        +'</div>';
+    }).join('');
+    return '<div class="check-section">'
+      +'<div class="check-sec-hdr">'
+      +'<div class="check-sec-icon" style="background:'+sec.bg+'">'+sec.section.split(' ')[0]+'</div>'
+      +'<div class="check-sec-title" style="color:'+sec.color+'">'+sec.section.split(' ').slice(1).join(' ')+'</div>'
+      +'<div class="check-progress">'+done+'/'+sec.items.length+'</div>'
+      +'</div>'
+      +itemsHtml
+      +'</div>';
+  }).join('');
+
+  body.innerHTML = intro + sectionsHtml;
+  // Event delegation for check items
+  body.addEventListener('click', function(e){
+    var item = e.target.closest('[data-checkid]');
+    if(item) toggleCheck(item.getAttribute('data-checkid'));
+  });
+}
+
+function toggleCheck(id){
+  checkDone[id] = !checkDone[id];
+  try{ localStorage.setItem('fl26_checks', JSON.stringify(checkDone)); }catch(e){}
+  renderChecklist();
+}
+// Load saved check state on startup
+try{
+  var saved = localStorage.getItem('fl26_checks');
+  if(saved) checkDone = JSON.parse(saved);
+}catch(e){}
+
+// ═══════════════════════════════════════════════════════
+// RESTAURANT MENU GUIDE
+// ═══════════════════════════════════════════════════════
+var MENU_FILTER = 'all';
+
+var RESTAURANTS = [
+  {id:"bierg", park:"Epcot", cluster:"disney", icon:"🍺", name:"Book restaurant at Epcot",
+   tag:"ADR Required", tagcol:"#A16207", tagbg:"#FEF9C3",
+   what:"Biergarten Restaurant – all-you-can-eat German buffet with live oompah band in Germany Pavilion",
+   how:"Open My Disney Experience app → tap the magnifying glass → search Biergarten → tap Reserve → pick Fri 11 Sep",
+   when:"Book 60 days before your visit: Fri 11 Sep = book from 13 July 2026",
+   tip:"Request the bandstand section when booking for the best atmosphere. Unlimited food included in the price – go back as many times as you like.",
+   price:"Approx $55 per person"},
+  {id:"scifi", park:"Hollywood Studios", cluster:"disney", icon:"🎬", name:"Book restaurant at Hollywood Studios",
+   tag:"ADR Required", tagcol:"#A16207", tagbg:"#FEF9C3",
+   what:"Sci-Fi Dine In Theater – dine in vintage convertible cars watching 1950s B-movies on a giant drive-in screen",
+   how:"Open My Disney Experience app → Dining → search Sci-Fi Dine In → Reserve → pick Sun 13 Sep",
+   when:"Book 60 days before your visit: Sun 13 Sep = book from 15 July 2026",
+   tip:"Ask for a convertible car booth when booking. The '57 Chevy milkshake is unmissable. Arrive 10 minutes early.",
+   price:"Approx $22-30 per person"},
+  {id:"ogas", park:"Hollywood Studios", cluster:"disney", icon:"🍸", name:"Book bar at Hollywood Studios",
+   tag:"Reservation Required", tagcol:"#4338CA", tagbg:"#EEF2FF",
+   what:"Oga's Cantina – the real Star Wars bar with DJ droid, galactic cocktails and a strict 45-minute time limit",
+   how:"Open My Disney Experience app → Dining → search Oga's Cantina → Reserve → pick Sun 13 Sep",
+   when:"Book 60 days before your visit: Sun 13 Sep = book from 15 July 2026. Books out within minutes of the window opening.",
+   tip:"Do this immediately after booking Sci-Fi Dine – they share the same 60-day window and Oga's sells out faster.",
+   price:"Approx $15-18 per cocktail"},
+  {id:"boguest", park:"Magic Kingdom", cluster:"disney", icon:"🕯️", name:"Book restaurant at Magic Kingdom",
+   tag:"ADR Required", tagcol:"#A16207", tagbg:"#FEF9C3",
+   what:"Be Our Guest – dine inside the Beast's enchanted castle in the Grand Ballroom, West Wing or Rose Gallery",
+   how:"Open My Disney Experience app → Dining → search Be Our Guest → Reserve → pick Thu 17 Sep (or Tue 8 Sep MNSSHP day)",
+   when:"Book 60 days before: Thu 17 Sep = book from 19 July. Tue 8 Sep = book from 10 July.",
+   tip:"Request the West Wing for the most atmospheric experience. The Grey Stuff dessert is genuinely excellent.",
+   price:"Approx $45-70 per person"},
+  {id:"safari", park:"Busch Gardens Tampa", cluster:"seaworld", icon:"🦁", name:"Book Safari Experience at Busch Gardens",
+   tag:"Book at Gate", tagcol:"#15803D", tagbg:"#DCFCE7",
+   what:"Serengeti Plain Safari – open-vehicle truck safari through a real African savannah with free-roaming giraffes, rhinos, zebras and hippos",
+   how:"Book at the Busch Gardens guest services desk as soon as you arrive via the shuttle. Limited spaces fill up fast on busy days.",
+   when:"Book on the day at the park – Mon 14 Sep is your Busch Gardens day. Ask at the gate when you arrive.",
+   tip:"Monday is the quietest day at Busch Gardens so safari spaces should be available. Still ask first thing when you arrive.",
+   price:"Approx $20 per person upgrade"},
+  {id:"allday-sw", park:"SeaWorld Orlando", cluster:"seaworld", icon:"🐋", name:"Pre-purchase All Day Dining at SeaWorld",
+   tag:"Buy Before Travel", tagcol:"#1D4ED8", tagbg:"#DBEAFE",
+   what:"All Day Dining pass covers unlimited meals at participating SeaWorld restaurants throughout your visit – once every 90 minutes per location",
+   how:"Go to seaworld.com/orlando → Tickets & Passes → Dining → All Day Dining. Buy before travel for best price.",
+   when:"Buy now – covers your SeaWorld days (Sun 06 Sep and Wed 09 Sep). Buy one add-on per day.",
+   tip:"Voyagers Smokehouse is the best food option. Start with lunch there, return to a different venue every 90 minutes.",
+   price:"Approx $25 per person per day"},
+  {id:"allday-bg", park:"Busch Gardens Tampa", cluster:"seaworld", icon:"🌿", name:"Pre-purchase All Day Dining at Busch Gardens",
+   tag:"Buy Before Travel", tagcol:"#1D4ED8", tagbg:"#DBEAFE",
+   what:"All Day Dining pass covers unlimited meals at participating Busch Gardens Tampa restaurants – once every 90 minutes per location",
+   how:"Go to buschgardens.com/tampa → Dining → All Day Dining. Buy before travel for best price.",
+   when:"Buy now for Mon 14 Sep. One add-on per person.",
+   tip:"Zambia Smokehouse is the best dining spot in the park – make it your first stop. Rotisserie chicken is outstanding.",
+   price:"Approx $25 per person"},
+  {id:"ogasbar-uni", park:"Universal / Epic Universe", cluster:"universal", icon:"🎢", name:"Book dining at Universal CityWalk",
+   tag:"Recommended", tagcol:"#6D28D9", tagbg:"#EDE9FE",
+   what:"Multiple dining options at CityWalk including NBC Sports Grill, Antojitos Mexican, Vivo Italian, The Cowfish and Toothsome Chocolate Emporium",
+   how:"Book via universalorlando.com → Dining → CityWalk. Or walk-up on the day – most CityWalk restaurants accept walk-ins.",
+   when:"For your Epic Universe day (Thu 10 Sep). CityWalk restaurants are a great way to end the evening after the park.",
+   tip:"Toothsome Chocolate Emporium is spectacular for dessert. The Cowfish does a great sushi-burger hybrid if you want something different.",
+   price:"Approx $25-40 per person"},
+  {id:"rainforest", park:"Disney Springs", cluster:"disney", icon:"🌳", name:"Dine at Disney Springs (no ticket needed)",
+   tag:"Walk-up OK", tagcol:"#15803D", tagbg:"#DCFCE7",
+   what:"Disney Springs has 30+ restaurants with no park ticket required. Rainforest Cafe, The BOATHOUSE, T-Rex Cafe and more.",
+   how:"Walk straight in – no reservation needed for most venues. The BOATHOUSE is worth reserving via Rainforest Cafe website.",
+   when:"Perfect for departure morning (Fri 18 Sep) or any evening when you leave a park early.",
+   tip:"The BOATHOUSE amphicars (vintage cars that drive into the water) are a unique experience. Rainforest Cafe's Sparkling Volcano dessert is unmissable.",
+   price:"$20-50 per person depending on venue"},
+];function renderMenus(){
+  var body = document.getElementById('menus-body');
+  if(!body) return;
+
+  var clusters = {disney:"🏰 Disney",seaworld:"🐋 SeaWorld / BG",universal:"🎢 Universal"};
+  var filterBtns = '<div class="menu-filter" id="menu-filter-row">'
+    +'<button class="menu-filter-btn'+(MENU_FILTER==='all'?' on':'')+'"'
+    +' style="'+(MENU_FILTER==='all'?'background:#0369A1;color:#fff;border-color:#0369A1':'')+'"'
+    +' data-filter="all">All</button>'
+    +Object.keys(clusters).map(function(k){
+      var cfg2=CL[k]||{bg:'#eee',ac:'#333'};
+      var isOn=MENU_FILTER===k;
+      return '<button class="menu-filter-btn'+(isOn?' on':'')+'"'
+        +' style="'+(isOn?'background:'+cfg2.ac+';color:#fff;border-color:'+cfg2.ac:'')+'"'
+        +' data-filter="'+k+'">'+clusters[k]+'</button>';
+    }).join('')
+    +'</div>';
+
+  var filtered = MENU_FILTER==='all' ? RESTAURANTS : RESTAURANTS.filter(function(r){return r.cluster===MENU_FILTER;});
+
+  var cards = filtered.map(function(r){
+    var cfg2=CL[r.cluster]||{bg:'#eee',ac:'#888',dark:'#666'};
+    return '<div class="restaurant-card">'
+      +'<div class="rc-hdr">'
+      +'<div class="rc-top">'
+      +'<div class="rc-icon" style="background:'+cfg2.bg+';border:2px solid '+cfg2.ac+'30">'+r.icon+'</div>'
+      +'<div style="flex:1">'
+      +'<div class="rc-name">'+r.name+'</div>'
+      +'<div class="rc-location" style="color:'+cfg2.ac+'">'+r.park+'</div>'
+      +'</div>'
+      +'<span class="rc-tag" style="background:'+r.tagbg+';color:'+r.tagcol+';border:1px solid '+r.tagcol+'40;white-space:nowrap;flex-shrink:0;font-size:8px;font-weight:800;padding:3px 8px;border-radius:20px;">'+r.tag+'</span>'
+      +'</div></div>'
+      +'<div class="rc-body">'
+      +'<div style="margin-bottom:8px">'
+      +'<div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:#94A3B8;margin-bottom:3px">What</div>'
+      +'<div style="font-size:11px;color:#334155;font-weight:600;line-height:1.5">'+r.what+'</div>'
+      +'</div>'
+      +'<div style="margin-bottom:8px">'
+      +'<div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:#94A3B8;margin-bottom:3px">How to Book</div>'
+      +'<div style="font-size:11px;color:#334155;font-weight:600;line-height:1.5">'+r.how+'</div>'
+      +'</div>'
+      +'<div style="margin-bottom:8px;background:#FEE2E2;border-radius:8px;padding:7px 10px">'
+      +'<div style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:#B91C1C;margin-bottom:2px">⏰ When to Book</div>'
+      +'<div style="font-size:11px;color:#7F1D1D;font-weight:700;line-height:1.5">'+r.when+'</div>'
+      +'</div>'
+      +'<div class="rc-tip">💡 '+r.tip+'</div>'
+      +'<div style="margin-top:6px;font-size:10px;font-weight:800;color:'+cfg2.ac+'">💰 '+r.price+'</div>'
+      +'</div></div>';
+  }).join('');
+
+  body.innerHTML = filterBtns + cards;
+  var filterRow = body.querySelector('#menu-filter-row');
+  if(filterRow){
+    filterRow.addEventListener('click', function(e){
+      var btn = e.target.closest('[data-filter]');
+      if(btn){ setMenuFilter(btn.getAttribute('data-filter')); }
+    });
+  }
+}
+render();
+</script>
+
+<!-- HEATMAP PAGE -->
+<div id="pg-heatmap" class="page" style="background:linear-gradient(180deg,#E0F2FE 0%,#F0F9FF 50%,#FEF9C3 100%)">
+  <div class="page-hdr"><h2>📊 Crowd Calendar</h2><p>Sept 2026 · Expected crowd levels per park day</p></div>
+  <div class="page-body" id="heatmap-body"></div>
+</div>
+
+<!-- CHECKLIST PAGE -->
+<div id="pg-checklist" class="page" style="background:linear-gradient(180deg,#E0F2FE 0%,#F0F9FF 50%,#FEF9C3 100%)">
+  <div class="page-hdr"><h2>✅ Save Checklist</h2><p>Tap to tick off · Progress saved automatically</p></div>
+  <div class="page-body" id="checklist-body"></div>
+</div>
+
+<!-- MENUS PAGE -->
+<div id="pg-menus" class="page" style="background:linear-gradient(180deg,#E0F2FE 0%,#F0F9FF 50%,#FEF9C3 100%)">
+  <div class="page-hdr"><h2>🍽️ Dining & Bookings</h2><p>Where to eat · How to book · When to book by</p></div>
+  <div class="page-body" id="menus-body"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bnav-btn" id="nav-itinerary" onclick="showPage('itinerary')">
+    <span class="bnav-icon">🗓️</span>
+    <span class="bnav-lbl" style="color:#0369A1">Trip</span>
+  </button>
+  <button class="bnav-btn" id="nav-heatmap" onclick="showPage('heatmap')">
+    <span class="bnav-icon">📊</span>
+    <span class="bnav-lbl" style="color:#94A3B8">Crowds</span>
+  </button>
+  <button class="bnav-btn" id="nav-checklist" onclick="showPage('checklist')">
+    <span class="bnav-icon">✅</span>
+    <span class="bnav-lbl" style="color:#94A3B8">Checklist</span>
+  </button>
+  <button class="bnav-btn" id="nav-menus" onclick="showPage('menus')">
+    <span class="bnav-icon">🍽️</span>
+    <span class="bnav-lbl" style="color:#94A3B8">Dining</span>
+  </button>
+</nav>
+</body>
+</html>
